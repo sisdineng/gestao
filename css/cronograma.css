@@ -1,0 +1,1916 @@
+/* =========================================================
+   Cronograma — visão estilo MS Project, design melhorado
+   Tarefas à esquerda, linha do tempo ao lado direito
+   ========================================================= */
+
+/* --- Variáveis de cor e tema --- */
+:root {
+  --cor-primaria: #1a5fb4;
+  --cor-primaria-hover: #154a9e;
+  --cor-suave: #78909c;
+  --cor-fundo: #f5f7fa;
+  --cor-fundo-claro: #eef2f5;
+  --cor-texto: #263238;
+  --cor-texto-claro: #5f6368;
+  --cor-borda: #e0e4e8;
+  --cor-verde: #2e7d32;
+  --cor-laranja: #f59e0b;
+  --cor-vermelho: #b71c1c;
+  --cor-azul-escuro: #0f766e;
+  --raio-borda: 10px;
+  --sombra-leve: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sombra-media: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Layout principal --- */
+.cronograma-wrap {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+/* --- Cabeçalho --- */
+.cronograma-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  padding: 16px 24px;
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-leve);
+  margin-bottom: 20px;
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-primaria);
+}
+
+/* Selo de ícone na gradiente da marca (mesmo visual do cartão "Cronograma geral") */
+.cabecalho-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cor-primaria-escura, #000f52), var(--cor-primaria, #2771f4));
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cronograma-cabecalho h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--cor-texto, #263238);
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cor-texto-suave, #78909c);
+}
+
+.legenda-item i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legenda-item .legenda-previsto {
+  background: linear-gradient(90deg, #2e7d32 0 25%, #f59e0b 25% 50%, #f28b82 50% 75%, #b71c1c 75%);
+}
+
+.legenda-item .legenda-executado {
+  background: #0f766e;
+}
+
+.legenda-item .legenda-predecessora {
+  position: relative;
+  width: 20px;
+  height: 2px;
+  border-radius: 0;
+  background: #245a9a;
+}
+
+.legenda-item .legenda-predecessora::after {
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid #245a9a;
+  content: "";
+}
+
+.legenda-separador {
+  height: 18px;
+  border-left: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+/* --- Barra de filtros organizada --- */
+.filtros-cronograma {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-leve);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.filtros-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filtros-cronograma select {
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--cor-texto);
+  background: #fff;
+}
+
+/* ===== Botões ===== */
+
+/* Grupo segmentado Dia / Mês / Ano */
+.modos-visao {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--cor-fundo, #f5f7fa);
+  border: 1px solid var(--cor-borda);
+  border-radius: 9px;
+}
+
+/* Botão base (Semana atual, Cancelar, + Adicionar) */
+.btn-modo {
+  padding: 8px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cor-texto-claro, #5f6368);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Botão com ícone + texto (Semana atual) */
+.btn-icone-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-icone-texto svg {
+  flex-shrink: 0;
+}
+
+.btn-modo:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-color: var(--cor-borda);
+  background: #fff;
+  color: var(--cor-texto-claro, #5f6368);
+}
+
+.btn-modo:hover {
+  border-color: var(--cor-primaria);
+  background: #f0f5ff;
+  color: var(--cor-primaria);
+}
+
+.btn-modo.ativo {
+  background: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(26, 95, 180, 0.35);
+}
+
+.btn-modo.ativo:hover {
+  background: var(--cor-primaria-hover, #154a9e);
+  color: #fff;
+}
+
+/* Dentro do grupo segmentado: pílula que desliza para o segmento ativo */
+.modos-visao .btn-modo {
+  border-color: transparent;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 7px;
+}
+
+.modos-visao .btn-modo:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--cor-texto, #263238);
+}
+
+.modos-visao .btn-modo.ativo {
+  background: #fff;
+  border-color: transparent;
+  color: var(--cor-primaria);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+/* Ação primária (Salvar alterações) */
+.btn-modal-abrir {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--cor-primaria);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(26, 95, 180, 0.35);
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.btn-modal-abrir:hover {
+  background: var(--cor-primaria-hover, #154a9e);
+  box-shadow: 0 2px 6px rgba(26, 95, 180, 0.4);
+}
+
+.btn-modal-abrir:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn-modal-abrir:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Botão redondo de fechar modal */
+.btn-fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--cor-texto-suave, #78909c);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-fechar:hover {
+  background: #fdecea;
+  color: var(--cor-vermelho, #b71c1c);
+}
+
+/* "Ver detalhamento": pílula que acende no hover */
+.btn-detalhar {
+  margin: 10px 16px 12px;
+  padding: 6px 14px;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto-suave, #78909c);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-detalhar:hover {
+  border-color: var(--cor-primaria);
+  background: #f0f5ff;
+  color: var(--cor-primaria);
+}
+
+/* Foco visível em todos os botões */
+.btn-modo:focus-visible,
+.btn-modal-abrir:focus-visible,
+.btn-detalhar:focus-visible,
+.btn-fechar:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.legenda-situacoes {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* Rótulo de grupo da legenda (Barras / Vínculos / Situação) */
+.legenda-titulo {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #94a3b8;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cor-texto-suave, #78909c);
+  cursor: help;
+}
+
+.legenda-item i {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border-radius: 4px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Amostra da barra "Previsto": mesmas 4 cores de situação + preenchimento de progresso */
+.legenda-item .legenda-previsto {
+  background: linear-gradient(90deg, #2e7d32 0 25%, #f59e0b 25% 50%, #f28b82 50% 75%, #b71c1c 75%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.legenda-item .legenda-previsto::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Amostra da barra "Executado": verde-petróleo com borda, como a barra real */
+.legenda-item .legenda-executado {
+  background: #0f766e;
+  box-shadow: inset 0 0 0 1px #0b5a54;
+}
+
+/* Amostra da linha "Hoje": traço vertical tracejado */
+.legenda-item .legenda-hoje {
+  width: 2px;
+  height: 14px;
+  border-radius: 0;
+  background: none;
+  border-left: 2px dashed #e11d48;
+  box-shadow: none;
+}
+
+.legenda-item .legenda-predecessora {
+  position: relative;
+  width: 24px;
+  height: 2px;
+  border-radius: 0;
+  background: #245a9a;
+  box-shadow: none;
+}
+
+.legenda-item .legenda-predecessora::after {
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid #245a9a;
+  content: "";
+}
+
+/* Amostra tracejada: vínculos que não são Término-Início */
+.legenda-item .legenda-predecessora-traco {
+  background: repeating-linear-gradient(90deg, #245a9a 0 4px, transparent 4px 7px);
+}
+
+/* Amostras das situações (círculos-quadradinhos coloridos) */
+.legenda-item .sit-no-prazo,
+.legenda-item .sit-atencao,
+.legenda-item .sit-proximo,
+.legenda-item .sit-atrasada {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.legenda-separador {
+  height: 18px;
+  border-left: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+/* ===== Cores por situação ===== */
+.sit-no-prazo { background: #2e7d32; }
+.sit-atencao  { background: #f59e0b; }
+.sit-proximo  { background: #f28b82; }
+.sit-atrasada { background: #b71c1c; }
+
+/* ===== Cards de obra ===== */
+.lista-obras {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-obra {
+  background: #fff;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: var(--raio-borda, 10px);
+  box-shadow: var(--sombra-card, 0 1px 3px rgba(0, 0, 0, 0.08));
+  overflow: hidden;
+}
+
+.cabecalho-obra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--cor-primaria-escura, #000f52), var(--cor-primaria, #2771f4));
+  color: #fff;
+}
+
+.cabecalho-obra-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.cabecalho-obra-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.cabecalho-obra h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.obra-subtitulo {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.badge-obra {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ===== Visão MS Project: tarefas + linha do tempo ===== */
+.gantt-msproject {
+  display: flex;
+  border-top: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+.gantt-tarefas {
+  width: 44%;
+  min-width: 300px;
+  border-right: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+.gantt-barras {
+  flex: 1;
+  position: relative;
+}
+
+.gantt-espaco {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+  background: var(--cor-fundo, #f5f7fa);
+}
+
+.gantt-titulo-coluna {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cor-texto-suave, #78909c);
+}
+
+.gantt-escala {
+  position: relative;
+  height: 26px;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+  background: var(--cor-fundo, #f5f7fa);
+}
+
+.escala-mes {
+  position: absolute;
+  top: 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--cor-texto-suave, #78909c);
+  border-left: 1px solid var(--cor-borda, #e0e4e8);
+  overflow: hidden;
+}
+
+.gantt-linha {
+  min-height: 76px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+  transition: background 0.12s ease;
+}
+
+.gantt-linha:last-child {
+  border-bottom: none;
+}
+
+/* Alinhamento tarefa x barra na tela: as duas colunas precisam da MESMA
+   altura de linha (76px, igual a .gantt-linha-barra e a ALTURA_LINHA_GANTT
+   usada nas setas). O conteúdo da esquerda estourava o min-height (79px
+   reais) e o desvio se acumulava linha a linha — o gráfico "subia" em
+   relação às tarefas. Mesma técnica já usada no @media print. */
+.card-quadro-unico .gantt-linha,
+#modal-timeline .gantt-linha {
+  height: 76px;
+  min-height: 76px;
+  max-height: 76px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  overflow: hidden;
+}
+
+/* ===== Linha de projeto (grupo) no quadro unificado ===== */
+.gantt-linha-projeto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 12px;
+  background: var(--cor-fundo-claro, #eef2f5);
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+.gantt-linha-projeto-vazia {
+  border-left: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+.projeto-wbs {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Código WBS: número do projeto ("22.") e da tarefa ("22.1") */
+.wbs-cod {
+  color: var(--cor-primaria);
+  font-weight: 700;
+}
+
+.gantt-linha-projeto .badge-obra {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+/* Destaque sincronizado entre a tarefa e a barra (via JS) */
+.gantt-linha.linha-destaque,
+.gantt-linha-barra.linha-destaque {
+  background: #e8f0fe;
+}
+
+.gantt-linha-barra {
+  height: 76px;
+  position: relative;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+  border-left: 1px solid var(--cor-borda, #e0e4e8);
+  transition: background 0.12s ease;
+}
+
+.gantt-linha-barra:last-child {
+  border-bottom: none;
+}
+
+.seq-numero {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tarefa-info {
+  flex: 1;
+  min-width: 0;
+  padding-left: 10px;
+  border-left: 3px solid #e2e8f0;
+  border-radius: 2px;
+  transition: border-color 0.12s ease;
+}
+
+.gantt-linha.linha-destaque .tarefa-info,
+.gantt-linha:hover .tarefa-info {
+  border-left-color: var(--cor-primaria, #2771f4);
+}
+
+.nome-tarefa-linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Nome da tarefa como subtítulo do projeto */
+.tarefa-info .nome-tarefa {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: -0.1px;
+  color: var(--cor-texto, #263238);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Botão de editar: mesmo padrão das telas Planner e Obras (btn-acao 30px + SVG 15px) */
+.btn-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 8px;
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+  line-height: 1;
+  vertical-align: middle;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-acao:hover {
+  background: var(--cor-fundo, #f4f6f8);
+  border-color: #cbd5e1;
+}
+
+.btn-acao svg {
+  display: block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.btn-acao:hover svg {
+  transform: scale(1.12);
+}
+
+.tarefa-info .periodo-tarefa {
+  font-size: 11px;
+  color: var(--cor-texto-suave, #78909c);
+  line-height: 1.25;
+}
+
+.tarefa-info .periodo-tarefa span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.periodo-tarefa b {
+  color: #475569;
+  font-weight: 600;
+}
+
+.responsavel-tarefa {
+  max-width: 90px;
+  overflow: hidden;
+  color: var(--cor-texto-suave, #78909c);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Nome da obra na linha do tempo geral */
+.obra-mini {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--cor-primaria, #1a5fb4);
+  white-space: nowrap;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+/* Campo de % editável */
+.campo-percento {
+  flex-shrink: 0;
+}
+
+.campo-percento input {
+  width: 54px;
+  padding: 5px 4px;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 8px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto, #263238);
+}
+
+.campo-percento input:focus {
+  outline: none;
+  border-color: var(--cor-primaria, #1a5fb4);
+}
+
+/* Barras da linha do tempo */
+.barra-tarefa {
+  position: absolute;
+  top: 10px;
+  height: 18px;
+  border-radius: 8px;
+  min-width: 6px;
+}
+
+.barra-prevista {
+  z-index: 1;
+}
+
+.barra-executada {
+  top: 46px;
+  height: 18px;
+  z-index: 1;
+  border: 1px solid #0f766e;
+  border-radius: 4px;
+  background: #0f766e;
+  box-shadow: 0 1px 2px rgba(15, 118, 110, 0.18);
+}
+
+.gantt-dependencias {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gantt-dependencias path {
+  fill: none;
+  stroke: #245a9a;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  /* A linha em si continua clicável/hoverável, sem bloquear as barras */
+  pointer-events: stroke;
+  transition: stroke-width 0.12s ease, stroke 0.12s ease;
+}
+
+/* Vínculos que não são Término-Início (II, IT, TT): tracejados */
+.gantt-dependencias path.seta-tracejada {
+  stroke-dasharray: 5 4;
+}
+
+/* Seta sob o mouse: mais grossa e na cor de destaque da marca */
+.gantt-dependencias path.seta-destaque {
+  stroke: var(--cor-primaria, #2771f4);
+  stroke-width: 2.5;
+}
+
+.gantt-dependencias marker path {
+  fill: #245a9a;
+  stroke: none;
+}
+
+/* Linha vertical "Hoje" sobre o gráfico */
+.gantt-linha-hoje {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed #e11d48;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gantt-linha-hoje span {
+  position: absolute;
+  top: 24px;
+  left: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #e11d48;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.barra-progresso {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: inherit;
+}
+
+.barra-rotulo {
+  position: absolute;
+  left: calc(100% + 5px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--cor-texto-suave, #78909c);
+  white-space: nowrap;
+}
+
+/* ===== Rolagem horizontal da linha do tempo ===== */
+.gantt-barras {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Conteúdo interno com largura mínima — é ele que rola.
+   O zoom (−/%/+) age via --eixo-zoom na LARGURA (não só no mínimo):
+   assim diminuir o zoom comprime o eixo mesmo em telas largas, onde
+   a min-width sozinha não teria efeito. */
+.gantt-conteudo {
+  width: calc(100% * var(--eixo-zoom, 1));
+  min-width: calc(1200px * var(--eixo-zoom, 1));
+  position: relative;
+}
+
+/* Dia: mais largo para caber todas as datas */
+.gantt-conteudo.modo-day {
+  min-width: calc(1600px * var(--eixo-zoom, 1));
+}
+
+/* ===== Zoom do eixo de datas (− % +) — compartilhado com a página de impressão ===== */
+.zoom-grupo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 9px;
+  background: var(--cor-fundo, #f5f7fa);
+}
+
+.btn-zoom {
+  min-width: 28px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cor-texto, #263238);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-zoom:hover {
+  background: #fff;
+  color: var(--cor-primaria, #1a5fb4);
+}
+
+.btn-zoom.nivel {
+  min-width: 52px;
+  color: var(--cor-primaria, #1a5fb4);
+}
+
+/* Opção "Executado (Real)": desmarcada por padrão — as barras verdes
+   (período executado) só aparecem quando marcada. */
+.chk-executado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cor-texto-claro, #5f6368);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.chk-executado input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--cor-primaria, #1a5fb4);
+  cursor: pointer;
+}
+
+.ocultar-executado .barra-executada {
+  display: none !important;
+}
+
+/* Com o Executado oculto, a barra de Previsto fica CENTRADA na linha,
+   alinhada com o texto da tarefa (senão ela flutua no topo da linha). */
+.ocultar-executado .barra-prevista {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Barra de rolagem no estilo do projeto */
+.gantt-barras::-webkit-scrollbar {
+  height: 8px;
+}
+
+.gantt-barras::-webkit-scrollbar-track {
+  background: var(--cor-fundo, #f5f7fa);
+  border-radius: 4px;
+}
+
+.gantt-barras::-webkit-scrollbar-thumb {
+  background: #b0bec5;
+  border-radius: 4px;
+}
+
+.gantt-barras::-webkit-scrollbar-thumb:hover {
+  background: #90a4ae;
+}
+
+/* ===== Quadro unificado: rolagem horizontal + vertical com colunas fixas ===== */
+/* O card inteiro rola; a coluna de tarefas (esquerda) e a escala de datas
+   (topo) ficam fixas, como no MS Project. */
+.card-quadro-unico .gantt-msproject {
+  display: flex;
+  max-height: calc(100vh - 240px);
+  overflow: auto;
+}
+
+.card-quadro-unico .gantt-tarefas {
+  position: sticky;
+  left: 0;
+  z-index: 6;
+  width: 380px;
+  min-width: 380px;
+  background: #fff;
+  box-shadow: 1px 0 0 var(--cor-borda, #e0e4e8);
+}
+
+.card-quadro-unico .gantt-espaco {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+}
+
+.card-quadro-unico .gantt-escala {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* A coluna das barras não rola por conta própria: quem rola é o quadro */
+.card-quadro-unico .gantt-barras {
+  overflow: visible;
+  flex: 1 0 auto;
+}
+
+.card-quadro-unico .gantt-msproject::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.card-quadro-unico .gantt-msproject::-webkit-scrollbar-track {
+  background: var(--cor-fundo, #f5f7fa);
+  border-radius: 5px;
+}
+
+.card-quadro-unico .gantt-msproject::-webkit-scrollbar-thumb {
+  background: #b0bec5;
+  border-radius: 5px;
+  border: 2px solid var(--cor-fundo, #f5f7fa);
+}
+
+.card-quadro-unico .gantt-msproject::-webkit-scrollbar-thumb:hover {
+  background: #90a4ae;
+}
+
+/* Em telas estreitas o quadro volta ao layout empilhado, sem painel fixo */
+@media (max-width: 720px) {
+  .card-quadro-unico .gantt-msproject {
+    max-height: none;
+  }
+
+  .card-quadro-unico .gantt-tarefas {
+    position: static;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ===== Tela sobreposta (modal) ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-overlay.aberto {
+  display: flex;
+}
+
+.modal-timeline {
+  background: #fff;
+  border-radius: var(--raio-borda, 10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 1800px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+.modal-cabecalho h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cor-texto, #263238);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-cabecalho h2 svg {
+  color: var(--cor-primaria, #1a5fb4);
+  flex-shrink: 0;
+}
+
+/* Filtros dentro do modal */
+.modal-filtros {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+  background: var(--cor-fundo, #f5f7fa);
+}
+
+.modal-corpo {
+  overflow: auto;
+  padding: 0;
+}
+
+.editor-tarefa-overlay {
+  z-index: 320;
+}
+
+.editor-tarefa {
+  max-width: 820px;
+}
+
+.editor-tarefa .modal-cabecalho > div {
+  min-width: 0;
+}
+
+.editor-tarefa-id {
+  display: block;
+  margin-top: 3px;
+  color: var(--cor-texto-suave, #78909c);
+  font-size: 12px;
+}
+
+.editor-tarefa-corpo {
+  overflow: auto;
+  max-height: calc(92vh - 130px);
+  padding: 18px 20px;
+}
+
+/* Abas do editor de tarefa (grupo segmentado modos-visao + painéis) */
+.editor-abas {
+  margin-bottom: 16px;
+}
+
+.aba-contagem {
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.editor-painel[hidden] {
+  display: none;
+}
+
+.editor-tarefa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.editor-campo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--cor-texto, #263238);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.editor-campo input:not([type="checkbox"]),
+.editor-campo select,
+.editor-campo textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--cor-texto, #263238);
+  font: inherit;
+  font-size: 13px;
+}
+
+.editor-campo input:focus,
+.editor-campo select:focus,
+.editor-campo textarea:focus {
+  border-color: var(--cor-primaria, #1a5fb4);
+  outline: 2px solid rgba(26, 95, 180, 0.12);
+}
+
+.editor-campo-largo {
+  grid-column: 1 / -1;
+}
+
+.editor-campo-check {
+  min-height: 38px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.editor-predecessoras {
+  margin-top: 20px;
+}
+
+.editor-predecessoras-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.editor-predecessoras-cabecalho h3 {
+  margin: 0;
+  color: var(--cor-texto, #263238);
+  font-size: 14px;
+}
+
+.editor-predecessoras-tabela-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 8px;
+}
+
+.editor-predecessoras-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.editor-predecessoras-tabela th,
+.editor-predecessoras-tabela td {
+  padding: 8px;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+  text-align: left;
+}
+
+.editor-predecessoras-tabela th {
+  background: var(--cor-fundo, #f5f7fa);
+  color: var(--cor-texto-suave, #78909c);
+  white-space: nowrap;
+}
+
+.editor-predecessoras-tabela tr:last-child td {
+  border-bottom: 0;
+}
+
+.editor-predecessora-outra-obra {
+  background: #fff8e6;
+}
+
+.editor-predecessoras-tabela select,
+.editor-predecessoras-tabela input {
+  width: 100%;
+  min-width: 100px;
+  padding: 7px;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.editor-predecessoras-tabela .editor-latencia {
+  min-width: 76px;
+}
+
+.editor-remover-predecessora {
+  padding: 6px 8px;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 6px;
+  background: #fff;
+  color: #b91c1c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.editor-tarefa-mensagem {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #f3c7c7;
+  border-radius: 8px;
+  background: #fff3f3;
+  color: #9f2424;
+  font-size: 13px;
+}
+
+.editor-tarefa-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--cor-borda, #e0e4e8);
+  background: #fff;
+}
+
+.editor-tarefa-acoes button:disabled,
+.editor-predecessoras-cabecalho button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+/* ===== Detalhamento oculto ===== */
+.detalhamento {
+  display: none;
+  padding: 0 16px 12px;
+  font-size: 12.5px;
+  color: var(--cor-texto-suave, #78909c);
+  line-height: 1.7;
+}
+
+.card-obra.aberto .detalhamento {
+  display: block;
+}
+
+.status-mensagem {
+  text-align: center;
+  padding: 30px 16px;
+  color: var(--cor-texto-suave, #78909c);
+  font-size: 14px;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 720px) {
+  .gantt-msproject {
+    flex-direction: column;
+  }
+
+  .gantt-tarefas {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+  }
+
+  .legenda-situacoes {
+    margin-left: 0;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .editor-tarefa-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-campo-largo {
+    grid-column: auto;
+  }
+
+  .editor-tarefa-corpo {
+    padding: 14px;
+  }
+
+  .editor-tarefa-acoes {
+    padding: 10px 14px;
+  }
+}
+
+/* ===== Tema Escuro — usa variáveis centralizadas de style.css ===== */
+body.tema-escuro .cronograma-cabecalho {
+  background: var(--cor-card);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .cronograma-cabecalho h1 {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .filtros-cronograma {
+  background: var(--cor-card);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .filtros-cronograma select {
+  background: var(--cor-fundo-input);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .modos-visao {
+  background: var(--cor-fundo);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .modos-visao .btn-modo:hover {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .modos-visao .btn-modo.ativo {
+  background: #fff;
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .btn-modo {
+  background: var(--cor-fundo-input);
+  color: var(--cor-texto-suave);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .btn-modo:hover {
+  background: var(--cor-fundo-hover);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .btn-modal-abrir {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+body.tema-escuro .btn-detalhar {
+  border-color: var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .btn-detalhar:hover {
+  background: var(--cor-fundo-hover);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .card-obra {
+  background: var(--cor-card);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .cabecalho-obra {
+  background: linear-gradient(135deg, var(--cor-primaria-escura), var(--cor-primaria));
+}
+
+body.tema-escuro .gantt-tarefas {
+  background: var(--cor-card);
+  border-right-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-espaco,
+body.tema-escuro .gantt-escala {
+  background: var(--cor-fundo);
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .escala-mes {
+  border-left-color: var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .gantt-linha {
+  background: var(--cor-card);
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-linha:hover,
+body.tema-escuro .gantt-linha.linha-destaque {
+  background: var(--cor-fundo-hover);
+}
+
+body.tema-escuro .gantt-linha-barra {
+  border-bottom-color: var(--cor-borda);
+  border-left-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-linha-barra.linha-destaque {
+  background: var(--cor-fundo-hover);
+}
+
+body.tema-escuro .tarefa-info {
+  border-left-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-linha:hover .tarefa-info,
+body.tema-escuro .gantt-linha.linha-destaque .tarefa-info {
+  border-left-color: var(--cor-primaria);
+}
+
+body.tema-escuro .nome-tarefa-linha .nome-tarefa {
+  color: var(--cor-texto);
+}
+
+/* Quadro único (tela cheia) e modal timeline */
+body.tema-escuro .card-quadro-unico .gantt-tarefas,
+body.tema-escuro #modal-timeline .gantt-tarefas {
+  background: var(--cor-card);
+  box-shadow: 1px 0 0 var(--cor-borda);
+}
+
+body.tema-escuro .card-quadro-unico .gantt-espaco,
+body.tema-escuro .card-quadro-unico .gantt-escala,
+body.tema-escuro #modal-timeline .gantt-espaco,
+body.tema-escuro #modal-timeline .gantt-escala {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .card-quadro-unico .gantt-linha,
+body.tema-escuro #modal-timeline .gantt-linha {
+  background: var(--cor-card);
+}
+
+body.tema-escuro .card-quadro-unico .gantt-linha:hover,
+body.tema-escuro .card-quadro-unico .gantt-linha.linha-destaque,
+body.tema-escuro #modal-timeline .gantt-linha:hover,
+body.tema-escuro #modal-timeline .gantt-linha.linha-destaque {
+  background: var(--cor-fundo-hover);
+}
+
+body.tema-escuro .card-quadro-unico .gantt-barras,
+body.tema-escuro .card-quadro-unico .gantt-conteudo,
+body.tema-escuro #modal-timeline .gantt-barras,
+body.tema-escuro #modal-timeline .gantt-conteudo {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .card-quadro-unico .gantt-msproject::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .card-quadro-unico .gantt-msproject::-webkit-scrollbar-thumb {
+  background: var(--cor-texto-suave);
+  border-color: var(--cor-fundo);
+}
+
+body.tema-escuro .card-quadro-unico .gantt-msproject::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-texto);
+}
+
+body.tema-escuro .periodo-tarefa {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .periodo-tarefa b {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .gantt-linha-projeto {
+  background: var(--cor-fundo);
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-linha-projeto-vazia {
+  border-left-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-barras {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .gantt-conteudo {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .projeto-wbs {
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .gantt-linha-projeto .badge-obra {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+body.tema-escuro .responsavel-tarefa {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .obra-mini {
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .campo-percento input {
+  background: var(--cor-fundo-input);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .campo-percento input:focus {
+  border-color: var(--cor-primaria);
+}
+
+body.tema-escuro .barra-executada {
+  border-color: #0f766e;
+  background: #0f766e;
+}
+
+body.tema-escuro .gantt-dependencias path {
+  stroke: #3b82f6;
+}
+
+body.tema-escuro .gantt-dependencias path.seta-destaque {
+  stroke: var(--cor-primaria);
+}
+
+body.tema-escuro .gantt-dependencias marker path {
+  fill: #3b82f6;
+}
+
+body.tema-escuro .barra-rotulo {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .gantt-linha-hoje {
+  border-left-color: #e11d48;
+}
+
+body.tema-escuro .gantt-linha-hoje span {
+  background: rgba(15, 23, 42, 0.85);
+  color: #e11d48;
+}
+
+body.tema-escuro .barra-progresso {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+body.tema-escuro .legenda-item {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .legenda-separador {
+  border-left-color: var(--cor-borda);
+}
+
+body.tema-escuro .modal-timeline {
+  background: var(--cor-card);
+}
+
+body.tema-escuro .modal-cabecalho {
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .modal-cabecalho h2 {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .modal-filtros {
+  background: var(--cor-fundo);
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .modal-corpo {
+  background: var(--cor-card);
+}
+
+body.tema-escuro .editor-campo input:not([type="checkbox"]),
+body.tema-escuro .editor-campo select,
+body.tema-escuro .editor-campo textarea {
+  background: var(--cor-fundo-input);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .editor-campo input:focus,
+body.tema-escuro .editor-campo select:focus,
+body.tema-escuro .editor-campo textarea:focus {
+  border-color: var(--cor-primaria);
+  outline-color: rgba(39, 113, 244, 0.12);
+}
+
+body.tema-escuro .editor-predecessoras-tabela-wrap {
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .editor-predecessoras-tabela th {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .editor-predecessoras-tabela td {
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .editor-predecessoras-tabela select,
+body.tema-escuro .editor-predecessoras-tabela input {
+  background: var(--cor-fundo-input);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .editor-remover-predecessora {
+  background: var(--cor-fundo-input);
+  border-color: var(--cor-borda);
+  color: #ef4444;
+}
+
+body.tema-escuro .editor-tarefa-mensagem {
+  background: #7f1d1d;
+  border-color: #b91c1c;
+  color: #fecaca;
+}
+
+body.tema-escuro .editor-tarefa-acoes {
+  background: var(--cor-card);
+  border-top-color: var(--cor-borda);
+}
+
+body.tema-escuro .detalhamento {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .status-mensagem {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .chk-executado {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .btn-fechar {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .btn-fechar:hover {
+  background: rgba(220, 38, 38, 0.2);
+  color: #ef4444;
+}
+
+body.tema-escuro .zoom-grupo {
+  background: var(--cor-fundo);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .btn-zoom {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .btn-zoom:hover {
+  background: var(--cor-fundo-hover);
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .btn-zoom.nivel {
+  color: var(--cor-primaria);
+}
+
+/* ===== Impressão / PDF (paisagem) ===== */
+
+/* Título de impressão: invisível na tela, aparece só no PDF */
+.imprimir-titulo {
+  display: none;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cor-texto, #263238);
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Fora do PDF: menu, cabeçalho da tela, controles de filtro, ações e campos editáveis */
+  .sidebar,
+  .btn-toggle,
+  .cronograma-cabecalho,
+  .filtros-cronograma .filtros-linha,
+  .btn-acao,
+  .campo-percento,
+  .btn-detalhar,
+  .detalhamento,
+  .gantt-linha-hoje span,
+  .cabecalho-obra,
+  .imprimir-titulo {
+    display: none !important;
+  }
+
+  .conteudo {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cronograma-wrap {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* IMPORTANTE: .lista-obras é flex column na tela e tem max-height com
+     overflow-y:auto (rolagem interna) — no papel isso CORTA o conteúdo em
+     uma única página. Vira bloco, sem altura limite e sem rolagem. */
+  .lista-obras {
+    display: block !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Filtros viram apenas a legenda, sem aparência de cartão */
+  .filtros-cronograma {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+
+  /* Cartões encostados, um após o outro */
+  .lista-obras {
+    gap: 0;
+  }
+
+  .card-obra + .card-obra {
+    margin-top: 10px;
+  }
+
+  /* Sem rolagem interna nem altura limitada: o gráfico vai por completo */
+  .card-obra {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 0;
+    overflow: visible !important;
+  }
+
+  .card-quadro-unico .gantt-msproject {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* IMPORTANTE: o Chromium NÃO fragmenta containers display:flex entre páginas
+     (imprime só a primeira "folha" e corta o resto). Usamos table/table-cell,
+     que fragmentam corretamente, com alturas de linha fixas para as duas
+     colunas continuarem alinhadas na virada da página. */
+  .gantt-msproject {
+    display: table !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .gantt-tarefas {
+    display: table-cell !important;
+    position: static !important;
+    width: 40% !important;
+    min-width: 0 !important;
+    vertical-align: top;
+  }
+
+  .gantt-barras {
+    display: table-cell !important;
+    overflow: visible !important;
+    vertical-align: top;
+  }
+
+  /* Colunas sticky (tarefa e escala) viram estáticas no papel */
+  .card-quadro-unico .gantt-tarefas {
+    position: static !important;
+    width: 40% !important;
+    min-width: 0 !important;
+  }
+
+  .card-quadro-unico .gantt-espaco,
+  .card-quadro-unico .gantt-escala {
+    position: static !important;
+  }
+
+  .gantt-barras {
+    overflow: visible !important;
+  }
+
+  .gantt-conteudo {
+    min-width: 0 !important;
+  }
+
+  .gantt-tarefas {
+    width: 40%;
+    min-width: 0 !important;
+  }
+
+  /* Alturas fixas: as duas colunas quebram de página juntas */
+  .gantt-linha {
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+    overflow: hidden;
+  }
+
+  .gantt-linha-projeto {
+    height: 46px !important;
+    overflow: hidden;
+  }
+
+  .gantt-linha-barra {
+    height: 76px !important;
+  }
+
+  /* Não quebrar uma linha do Gantt no meio entre páginas */
+  .gantt-linha,
+  .gantt-linha-projeto,
+  .gantt-linha-barra {
+    break-inside: avoid;
+  }
+}

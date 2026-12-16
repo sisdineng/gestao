@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impressão do Cronograma</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cronograma.css">
+  <link rel="stylesheet" href="../css/impressao-cronograma.css">
+  <script src="../js/cache.js" defer></script>
+</head>
+<body class="impressao-cronograma">
+
+  <!-- Barra de ações: só na tela, nunca no PDF -->
+  <div class="barra-impressao">
+    <span class="barra-impressao-dica">
+      Versão para impressão · Escala em dias · A4/A3/A2 paisagem conforme o nº de atividades
+    </span>
+    <label class="chk-executado" title="Mostra também as barras do período executado (real) no gráfico e no PDF">
+      <input type="checkbox" id="chk-executado"> Executado (Real)
+    </label>
+    <div class="zoom-grupo" role="group" aria-label="Zoom do eixo de datas do Gantt" title="Aumenta/diminui as distâncias das datas no eixo do Gantt — só no gráfico, sem afetar o restante da página. No PDF o máximo efetivo é 130%.">
+      <button type="button" class="btn-zoom" id="btn-zoom-menos" title="Diminuir o zoom" aria-label="Diminuir o zoom">−</button>
+      <button type="button" class="btn-zoom nivel" id="btn-zoom-nivel" title="Restaurar zoom para 100%">100%</button>
+      <button type="button" class="btn-zoom" id="btn-zoom-mais" title="Aumentar o zoom" aria-label="Aumentar o zoom">+</button>
+    </div>
+    <button type="button" class="btn-impressao" id="btn-voltar">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Voltar
+    </button>
+    <button type="button" class="btn-impressao primario" id="btn-imprimir-agora">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      Imprimir / Salvar PDF
+    </button>
+  </div>
+
+  <main class="cronograma-wrap">
+    <!-- Legenda (Barras / Vínculos / Situação): aparece na tela e no PDF -->
+    <section class="filtros-cronograma legenda-impressao">
+      <div class="legenda-situacoes">
+        <span class="legenda-titulo">Barras</span>
+        <span class="legenda-item" title="Barra superior: período previsto. O preenchimento claro mostra o % concluído e a cor indica a situação da tarefa.">
+          <i class="legenda-previsto"></i>Previsto (cor = situação)
+        </span>
+        <span class="legenda-item" title="Barra inferior (verde-petróleo): período realmente executado.">
+          <i class="legenda-executado"></i>Executado (real)
+        </span>
+        <span class="legenda-item" title="Linha vertical tracejada que marca a data de hoje.">
+          <i class="legenda-hoje"></i>Hoje
+        </span>
+
+        <span class="legenda-separador" aria-hidden="true"></span>
+        <span class="legenda-titulo">Vínculos</span>
+        <span class="legenda-item" title="Seta cheia: vínculo Término-Início (TI/FS), o mais comum.">
+          <i class="legenda-predecessora"></i>Predecessora (TI/FS)
+        </span>
+        <span class="legenda-item" title="Seta tracejada: vínculos Início-Início (II), Início-Término (IT) e Término-Término (TT).">
+          <i class="legenda-predecessora legenda-predecessora-traco"></i>Outros vínculos (II · IT · TT)
+        </span>
+
+        <span class="legenda-separador" aria-hidden="true"></span>
+        <span class="legenda-titulo">Situação</span>
+        <span class="legenda-item"><i class="sit-no-prazo"></i>No prazo</span>
+        <span class="legenda-item"><i class="sit-atencao"></i>Prestar atenção</span>
+        <span class="legenda-item"><i class="sit-proximo"></i>Próximo de vencer</span>
+        <span class="legenda-item"><i class="sit-atrasada"></i>Atrasada</span>
+      </div>
+    </section>
+
+    <section id="lista-obras" class="lista-obras">
+      <p class="status-mensagem">Carregando cronograma…</p>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/icones.js"></script>
+  <script src="../js/cronograma.js"></script>
+  <script>
+    // =========================================================
+    // Página dedicada à impressão do cronograma.
+    // Reaproveita o motor do Gantt (js/cronograma.js): dados,
+    // quadro unificado, barras, setas e legenda.
+    // ?obra=<id>  → filtra a obra escolhida (opcional)
+    // =========================================================
+    (function () {
+      var imprimiu = false;
+
+      // ===== Papel conforme o volume de atividades (A4 → A3 → A2, paisagem) =====
+      // Altura útil por folha cabe ~10 linhas de 76px no A4, ~16 no A3 e ~23 no A2.
+      function definirTamanhoPapel(totalTarefas) {
+        var tamanho = 'A4';
+        if (totalTarefas > 22) tamanho = 'A2';
+        else if (totalTarefas > 14) tamanho = 'A3';
+        var estilo = document.getElementById('estilo-papel');
+        if (!estilo) {
+          estilo = document.createElement('style');
+          estilo.id = 'estilo-papel';
+          document.head.appendChild(estilo);
+        }
+        estilo.textContent = '@media print { @page { size: ' + tamanho +
+          ' landscape; margin: 8mm; } }';
+        var dica = document.querySelector('.barra-impressao-dica');
+        if (dica) dica.title = 'Papel: ' + tamanho + ' (' + totalTarefas + ' atividade(s))';
+      }
+      window.definirTamanhoPapel = definirTamanhoPapel;
+
+      // ===== Ações da barra =====
+      // (O zoom do eixo e a opção "Executado (Real)" são controlados pelo
+      //  próprio js/cronograma.js, que roda nesta página e na tela geral —
+      //  mesmos ids, mesma preferência.)
+      document.addEventListener('DOMContentLoaded', function () {
+        // Dispara a caixa de impressão na primeira renderização concluída.
+        // (O filtro por obra já é feito pelo próprio cronograma.js via ?obra=;
+        //  a escala de datas sempre sai em dias — body.impressao-cronograma)
+        if (typeof window.renderizarObras === 'function') {
+          var renderizarOriginal = window.renderizarObras;
+          window.renderizarObras = function (tarefas) {
+            var resultado = renderizarOriginal(tarefas);
+            if (!imprimiu) {
+              imprimiu = true;
+              definirTamanhoPapel(tarefas ? tarefas.length : 0);
+              // pequena espera para fontes e SVG assentarem
+              setTimeout(function () { window.print(); }, 600);
+            }
+            return resultado;
+          };
+        }
+
+        var btnImprimir = document.getElementById('btn-imprimir-agora');
+        if (btnImprimir) {
+          btnImprimir.addEventListener('click', function () { window.print(); });
+        }
+
+        var btnVoltar = document.getElementById('btn-voltar');
+        if (btnVoltar) {
+          btnVoltar.addEventListener('click', function () {
+            if (window.opener) {
+              window.close();
+            } else {
+              window.location.href = 'cronograma.html';
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

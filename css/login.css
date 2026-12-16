@@ -1,0 +1,299 @@
+/* ===== Reset: sem margens, tela cheia, sem rolagem ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ===== Tela de login ===== */
+.login-fundo {
+  height: 100vh;
+  height: 100dvh; /* viewport dinâmica (mobile)*/
+  width: 100vw;
+  display: flex;
+  align-items: center;      /* centro vertical permanente */
+  justify-content: center;  /* centro horizontal permanente */
+  background: rgb(1, 33, 74);
+  overflow: hidden;         /* fora a barra de rolagem */
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* ===== Card branco central ===== */
+.login-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  padding: 40px;
+  width: 100%;
+  max-width: 380px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto; /* se faltar espaço, o scroll fica dentro do card */
+  box-sizing: border-box;
+}
+
+.login-card .login-logo {
+  display: block;
+  margin: 0 auto 24px;
+  max-width: 200px;
+  max-height: 120px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-card h1 {
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 28px;
+  color: #0d3b7d;
+}
+
+/* ===== Campos (Usuário / Senha) ===== */
+.login-card label {
+  display: block;
+  margin-bottom: 6px;
+  color: #33475b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-card input {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 18px;
+  border: 1px solid #ccd6e0;
+  border-radius: 10px;
+  background: #f7f9fc;
+  color: #1a2b3d;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-card input::placeholder {
+  color: #9aa8b8;
+}
+
+.login-card input:focus {
+  border-color: #1e88e5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.18);
+}
+
+/* ===== Erro de login ===== */
+.login-erro {
+  display: none; /* o auth.js ativa quando o login falha */
+  background: #fdecea;
+  border: 1px solid #f5c2c2;
+  color: #c0392b;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.login-erro.visivel {
+  display: block;
+}
+
+/* ===== Botão ===== */
+.login-card .btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1e88e5, #1565c0);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.login-card .btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 18px rgba(21, 101, 192, 0.45);
+  transform: translateY(-1px);
+}
+
+.login-card .btn:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+.login-card .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Botão entrando: spinner + texto ===== */
+.login-card .btn.carregando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0.9;
+  cursor: progress;
+}
+
+.login-card .btn.carregando::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: login-giro 0.7s linear infinite;
+}
+
+@keyframes login-giro {
+  to { transform: rotate(360deg); }
+}
+
+.login-status {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  margin: 0 0 10px;
+  color: #5b6f82;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.login-status.visivel {
+  display: flex;
+  animation: login-status-entrar 0.25s ease both;
+}
+
+.login-status.sucesso {
+  color: #16794a;
+}
+
+.login-card .btn.sucesso {
+  background: linear-gradient(135deg, #21a66b, #16794a);
+  box-shadow: 0 8px 20px rgba(22, 121, 74, 0.32);
+  opacity: 1;
+  cursor: default;
+}
+
+.login-card .btn.sucesso::before {
+  content: "✓";
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+  animation: login-sucesso-pulso 0.42s ease both;
+}
+
+@keyframes login-status-entrar {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes login-sucesso-pulso {
+  0% { transform: scale(0.6); opacity: 0; }
+  65% { transform: scale(1.12); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Transições de entrada e saída do card ===== */
+.login-card {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  animation: login-entrar 0.45s ease both;
+}
+
+@keyframes login-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card saindo: dispara ao confirmar login, antes do redirect */
+.login-card.saindo {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.98);
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .login-card {
+    transition: none;
+    animation: none;
+  }
+  .login-card.saindo {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Tema Escuro — usa variáveis centralizadas de style.css ===== */
+body.tema-escuro .login-fundo {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .login-card {
+  background: var(--cor-card);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.tema-escuro .login-card h1 {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .login-card label {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .login-card input {
+  background: var(--cor-fundo-input);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .login-card input::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .login-card input:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(39, 113, 244, 0.25);
+}
+
+body.tema-escuro .login-erro {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: var(--cor-erro);
+  color: #ef4444;
+}
+
+body.tema-escuro .login-status {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .login-status.sucesso {
+  color: #4ade80;
+}
+
+body.tema-escuro .login-card .btn:disabled {
+  opacity: 0.6;
+}

@@ -1,0 +1,387 @@
+/* =========================================================
+   Impressão do Cronograma — página dedicada (A4 paisagem)
+   Complementa css/cronograma.css: layout de tela da versão
+   de impressão + regras finais de PDF.
+   ========================================================= */
+
+body {
+  background: var(--cor-fundo, #f5f7fa);
+}
+
+/* Barra de ações (tela) */
+.barra-impressao {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+  box-shadow: var(--sombra-leve, 0 1px 3px rgba(0, 0, 0, 0.08));
+}
+
+.barra-impressao-dica {
+  margin-right: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto-suave, #78909c);
+}
+
+.btn-impressao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-borda, #e0e4e8);
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cor-texto-claro, #5f6368);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-impressao:hover {
+  border-color: var(--cor-primaria, #1a5fb4);
+  background: #f0f5ff;
+  color: var(--cor-primaria, #1a5fb4);
+}
+
+.btn-impressao.primario {
+  border: none;
+  background: var(--cor-primaria, #1a5fb4);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(26, 95, 180, 0.35);
+}
+
+.btn-impressao.primario:hover {
+  background: var(--cor-primaria-hover, #154a9e);
+  color: #fff;
+}
+
+.btn-impressao svg {
+  flex-shrink: 0;
+}
+
+/* (Os estilos de .zoom-grupo/.btn-zoom e .chk-executado ficam em
+   css/cronograma.css — compartilhados com a tela geral do cronograma.) */
+
+/* Título da obra: visível na tela também (é o cabeçalho da página) */
+.imprimir-titulo {
+  display: block;
+  margin: 16px 0 12px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--cor-texto, #263238);
+}
+
+/* Esta página é só para impressão: sem elementos interativos */
+.btn-acao,
+.campo-percento,
+.btn-detalhar,
+.detalhamento {
+  display: none !important;
+}
+
+/* Cartão ocupa a largura toda */
+.cronograma-wrap {
+  max-width: none;
+}
+
+/* =========================================================
+   Estrutura PAREADA do Gantt (só nesta página): cada linha
+   leva a tarefa (esq.) e a barra (dir.) JUNTAS, num bloco só.
+   Motivo: o Chromium não fragmenta duas colunas (flex/table-cell)
+   em sincronia — as tarefas saíam nas páginas 1-3 e as barras nas
+   3-4, cortando o PDF. Com a linha atômica, a quebra de página é
+   sempre em linha inteira.
+
+   --eixo-zoom (setado pelo JS nos botões −/%/+): multiplica a
+   largura do EIXO DE DATAS (coluna das barras) sem mexer no
+   restante da página. Na tela o eixo rola horizontalmente com a
+   coluna de tarefas fixa (sticky).
+   ========================================================= */
+.gantt-pareado {
+  --largura-esq: 40%;
+  --largura-dir: calc(60% * var(--eixo-zoom, 1));
+  width: 100%;
+  overflow-x: auto;
+}
+
+.gantt-pareada-cabecalho {
+  display: flex;
+}
+
+.gantt-pareada-cabecalho .gantt-espaco {
+  width: var(--largura-esq);
+  box-sizing: border-box;
+  border-right: 1px solid var(--cor-borda, #e0e4e8);
+  position: sticky;
+  left: 0;
+  z-index: 6;
+  background: var(--cor-fundo, #f5f7fa);
+}
+
+.pareada-dir {
+  width: var(--largura-dir);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.pareada-escala .gantt-escala {
+  background: var(--cor-fundo, #f5f7fa);
+}
+
+.gantt-pareado-corpo {
+  position: relative;
+}
+
+/* Overlay das setas de predecessoras: cobre EXATAMENTE a coluna das barras
+   (mesma largura do eixo, que muda com o zoom) — se usasse right:0, as setas
+   ficavam desalinhadas das barras quando o zoom aumentava ou diminuía. */
+.pareada-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--largura-esq);
+  width: var(--largura-dir);
+  pointer-events: none;
+}
+
+.gantt-linha-pareada {
+  display: flex;
+  align-items: stretch;
+  height: 76px;
+  border-bottom: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+.gantt-linha-pareada:last-child {
+  border-bottom: none;
+}
+
+.gantt-linha-pareada .pareada-esq {
+  width: var(--largura-esq);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-right: 1px solid var(--cor-borda, #e0e4e8);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+/* .pareada-dir também carrega .gantt-linha-barra (hover/setas por data-id):
+   aqui ela só preenche a linha, sem bordas duplicadas */
+.gantt-linha-pareada .pareada-dir.gantt-linha-barra {
+  height: 100%;
+  border-bottom: none;
+  border-left: 1px solid var(--cor-borda, #e0e4e8);
+}
+
+.gantt-linha-pareada .gantt-linha-hoje {
+  top: 0;
+  bottom: 0;
+}
+
+@media print {
+  .barra-impressao {
+    display: none !important;
+  }
+
+  .cronograma-wrap {
+    padding: 0 !important;
+  }
+
+  .imprimir-titulo {
+    margin: 0 0 8px;
+    font-size: 13px;
+  }
+
+  /* Zoom no papel: o eixo cresce até 130% — acima disso não caberia na
+     folha. A coluna de tarefas encolhe o mínimo necessário para o eixo
+     ampliado caber inteiro (nada é cortado na lateral). */
+  .gantt-pareado {
+    overflow: visible !important;
+    --largura-dir: calc(60% * min(var(--eixo-zoom, 1), 1.3));
+    --largura-esq: min(40%, calc(100% - var(--largura-dir)));
+  }
+
+  /* Sticky não faz sentido no papel */
+  .gantt-pareada-cabecalho .gantt-espaco,
+  .gantt-linha-pareada .pareada-esq {
+    position: static;
+  }
+
+  /* Legenda compacta no papel */
+  .legenda-impressao {
+    margin-bottom: 8px;
+  }
+  .legenda-impressao .legenda-situacoes {
+    font-size: 10.5px;
+    gap: 6px;
+  }
+
+  /* Paginação da estrutura pareada: cada linha é atômica — tarefa e barra
+     nunca se separam entre páginas */
+  .gantt-linha-pareada,
+  .gantt-linha-projeto,
+  .gantt-pareada-cabecalho {
+    break-inside: avoid;
+  }
+
+  .gantt-linha-pareada {
+    height: 76px;
+    min-height: 76px;
+    max-height: 76px;
+    overflow: hidden;
+  }
+
+  .gantt-linha-projeto {
+    height: 46px;
+    overflow: hidden;
+  }
+
+  .gantt-linha-pareada .pareada-esq {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Sem rolagem nem corte no papel */
+  .card-obra {
+    overflow: visible !important;
+  }
+}
+
+/* ===== Tema Escuro — usa variáveis centralizadas de style.css ===== */
+body.tema-escuro {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .barra-impressao {
+  background: var(--cor-card);
+  border-bottom-color: var(--cor-borda);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+body.tema-escuro .barra-impressao-dica {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .btn-impressao {
+  background: var(--cor-fundo-input);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .btn-impressao:hover {
+  background: var(--cor-fundo-hover);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .btn-impressao.primario {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+body.tema-escuro .imprimir-titulo {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .gantt-pareada-cabecalho .gantt-espaco {
+  background: var(--cor-fundo);
+  border-right-color: var(--cor-borda);
+}
+
+body.tema-escuro .pareada-escala .gantt-escala {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .gantt-linha-pareada {
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-linha-pareada .pareada-esq {
+  background: var(--cor-card);
+  border-right-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-linha-pareada .pareada-dir.gantt-linha-barra {
+  background: var(--cor-fundo);
+  border-left-color: var(--cor-borda);
+}
+
+body.tema-escuro .nome-tarefa-linha .nome-tarefa {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .periodo-tarefa {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .periodo-tarefa b {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .responsavel-tarefa {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .obra-mini {
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .barra-executada {
+  border-color: #0f766e;
+  background: #0f766e;
+}
+
+body.tema-escuro .gantt-dependencias path {
+  stroke: #3b82f6;
+}
+
+body.tema-escuro .gantt-dependencias marker path {
+  fill: #3b82f6;
+}
+
+body.tema-escuro .barra-rotulo {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .gantt-linha-projeto {
+  background: var(--cor-fundo);
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .gantt-linha-hoje {
+  border-left-color: #e11d48;
+}
+
+body.tema-escuro .gantt-linha-hoje span {
+  background: rgba(15, 23, 42, 0.85);
+  color: #e11d48;
+}
+
+body.tema-escuro .barra-progresso {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+body.tema-escuro .legenda-item {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .legenda-separador {
+  border-left-color: var(--cor-borda);
+}

@@ -1,0 +1,384 @@
+/* =========================================================
+   eap.css — Tela de EAP (Estrutura Analítica do Projeto)
+   ========================================================= */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== Layout em duas colunas: lista de EAPs + montagem ===== */
+.eap-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+#eap-layout[hidden] {
+  display: none;
+}
+
+.eap-subtitulo {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+/* ===== Lista de EAPs cadastradas ===== */
+.eap-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eap-lista-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eap-lista-botao {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.eap-lista-botao:hover {
+  background: var(--cor-fundo);
+}
+
+.eap-lista-item.ativo .eap-lista-botao {
+  background: #e8f0fe;
+  border-color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+.eap-lista-item .btn-acao {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.eap-lista-item .btn-acao:hover {
+  background: #fdecea;
+  border-color: var(--cor-erro);
+  color: var(--cor-erro);
+}
+
+/* Botão editar (lápis): ação neutra, hover em cor primária em vez de erro */
+.eap-lista-item .btn-acao.editar:hover,
+.eap-col-acoes .btn-acao.editar:hover {
+  background: #e8f0fe;
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.eap-lista-item .btn-acao svg {
+  display: block;
+}
+
+/* ===== Montagem da EAP selecionada ===== */
+.eap-cabecalho-montagem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.eap-titulo-principal {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+}
+
+.eap-tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.eap-tabela th,
+.eap-tabela td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.eap-tabela th {
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+}
+
+.eap-tabela tbody tr:hover {
+  background: var(--cor-fundo);
+}
+
+.eap-col-prazo {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.eap-col-acoes {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.eap-col-acoes .btn-acao + .btn-acao {
+  margin-left: 6px;
+}
+
+.eap-id-tarefa {
+  display: inline-block;
+  min-width: 34px;
+  padding: 2px 6px;
+  margin-right: 6px;
+  border-radius: 6px;
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.eap-vazio {
+  margin: 4px 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+}
+
+/* ===== Modal: predecessoras ===== */
+.eap-campo-predecessoras {
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0;
+}
+
+.eap-campo-predecessoras legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.eap-predecessoras-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.eap-predecessora-opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.eap-predecessora-opcao input {
+  flex: none;
+  accent-color: var(--cor-primaria);
+}
+
+/* ===== Modal: confirmação de exclusão ===== */
+.modal-eap {
+  max-width: 520px;
+}
+
+.modal-eap-confirmacao {
+  max-width: 440px;
+}
+
+.eap-confirmacao-texto {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.btn.excluir {
+  background: var(--cor-erro);
+}
+
+.btn.excluir:hover {
+  background: #b91c1c;
+}
+
+/* ===== Toast ===== */
+/* ===== Notificação discreta ===== */
+.toast-eap {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f1f5f9;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.toast-eap.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-eap.sucesso::before {
+  content: '✓';
+  flex: none;
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.toast-eap.erro {
+  background: rgba(127, 29, 29, 0.92);
+}
+
+.toast-eap.erro::before {
+  content: '!';
+  flex: none;
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 900px) {
+  .eap-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .eap-predecessoras-opcoes {
+    grid-template-columns: 1fr;
+  }
+
+  .eap-cabecalho-montagem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ===== Tema Escuro — usa variáveis centralizadas de style.css ===== */
+body.tema-escuro .eap-lista-botao {
+  background: var(--cor-fundo-input);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .eap-lista-botao:hover {
+  background: var(--cor-fundo-hover);
+}
+
+body.tema-escuro .eap-lista-item.ativo .eap-lista-botao {
+  background: rgba(39, 113, 244, 0.2);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .eap-lista-item .btn-acao {
+  background: var(--cor-fundo-input);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .eap-lista-item .btn-acao:hover {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: var(--cor-erro);
+  color: #ef4444;
+}
+
+body.tema-escuro .eap-lista-item .btn-acao.editar:hover,
+body.tema-escuro .eap-col-acoes .btn-acao.editar:hover {
+  background: rgba(39, 113, 244, 0.2);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+body.tema-escuro .eap-tabela th,
+body.tema-escuro .eap-tabela td {
+  border-bottom-color: var(--cor-borda);
+}
+
+body.tema-escuro .eap-tabela tbody tr:hover {
+  background: var(--cor-fundo-hover);
+}
+
+body.tema-escuro .eap-id-tarefa {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .eap-vazio {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .eap-campo-predecessoras {
+  border-color: var(--cor-borda);
+  background: var(--cor-card);
+}
+
+body.tema-escuro .eap-campo-predecessoras legend {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .eap-predecessora-opcao {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .modal-eap,
+body.tema-escuro .modal-eap-confirmacao {
+  background: var(--cor-card);
+}
+
+body.tema-escuro .eap-confirmacao-texto {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .toast-eap {
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+}

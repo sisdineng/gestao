@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obra</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/obras.css">
+  <link rel="stylesheet" href="../css/obras-ia.css">
+  <script src="../js/cache.js" defer></script>
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <button class="btn-toggle" id="btn-toggle" title="Recolher/Expandir menu">☰</button>
+
+      <div class="logo">
+        <img src="../assets/img/logo_login.png" alt="Logo">
+      </div>
+
+      <nav>
+        <a href="dashboard.html" data-pagina="dashboard" data-titulo="Dashboard"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> <span class="menu-texto">Dashboard</span></a>
+        <a href="obras.html" class="ativo" data-pagina="obras" data-titulo="Obra"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> <span class="menu-texto">Obra</span></a>
+        <a href="planner.html" data-pagina="planner" data-titulo="Planner"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> <span class="menu-texto">Planner</span></a>
+        <a href="cronograma.html" data-pagina="cronograma" data-titulo="Cronograma"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> <span class="menu-texto">Cronograma</span></a>
+        <a href="usuarios.html" data-pagina="usuarios" data-titulo="Usuários"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> <span class="menu-texto">Usuários</span></a>
+<a href="eap.html" data-pagina="eap" data-titulo="EAP"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> <span class="menu-texto">EAP</span></a>
+      </nav>
+
+      <div class="sidebar-rodape">
+        <a href="#" id="btn-sair" data-titulo="Sair"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> <span class="menu-texto">Sair</span></a>
+      </div>
+    </aside>
+
+    <!-- ===== Conteúdo da página ===== -->
+    <main class="conteudo">
+      <div class="pagina-titulo">
+        <h1>Obra</h1>
+        <button class="btn" id="btn-nova-obra">+ Nova Obra</button>
+      </div>
+
+      <!-- KPIs calculados a partir dos dados -->
+      <section class="grid-kpis">
+        <button type="button" class="card kpi filtro-kpi" data-status-filter="__TODOS__" aria-pressed="false">
+          <span class="kpi-icone"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>
+          <span class="kpi-rotulo">Total de Obras</span>
+          <span class="kpi-valor" id="kpi-total">0</span>
+        </button>
+        <button type="button" class="card kpi filtro-kpi" data-status-filter="CONTRATO EM ANDAMENTO" aria-pressed="false">
+          <span class="kpi-icone"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+          <span class="kpi-rotulo">Contratos em Andamento</span>
+          <span class="kpi-valor" id="kpi-andamento">0</span>
+        </button>
+        <button type="button" class="card kpi filtro-kpi" data-status-filter="PROPOSTA ENVIADA" aria-pressed="false">
+          <span class="kpi-icone"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></span>
+          <span class="kpi-rotulo">Propostas Enviadas</span>
+          <span class="kpi-valor" id="kpi-propostas">0</span>
+        </button>
+        <button type="button" class="card kpi filtro-kpi" data-status-filter="CANCELADO" aria-pressed="false">
+          <span class="kpi-icone"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg></span>
+          <span class="kpi-rotulo">Canceladas</span>
+          <span class="kpi-valor" id="kpi-canceladas">0</span>
+        </button>
+      </section>
+
+      <!-- Tabela de obras -->
+      <section class="card">
+        <div class="barra-filtros">
+          <input type="text" id="busca-obra" placeholder="Buscar por interessado, tipo de proposta ou responsável...">
+          <details id="filtro-status" class="filtro-status-multiplo">
+            <summary>
+              <span>Status</span>
+              <span id="filtro-status-resumo">Carregando...</span>
+            </summary>
+            <div class="filtro-status-painel">
+              <div class="filtro-status-opcoes" id="filtro-status-opcoes"></div>
+              <div class="filtro-status-acoes">
+                <button type="button" class="filtro-status-limpar" id="filtro-status-limpar">Limpar seleção</button>
+                <button type="button" class="filtro-status-restaurar" id="filtro-status-restaurar">Restaurar padrão</button>
+              </div>
+            </div>
+          </details>
+        </div>
+        <table class="tabela" id="tabela-obras">
+          <thead>
+            <tr>
+              <th>Cod</th>
+              <th>Interessado</th>
+              <th>Tipo de Proposta</th>
+              <th>Resp. empresa</th>
+              <th>Cadastro</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-obras"></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== Modal: Criar / Editar obra ===== -->
+  <div class="modal-fundo" id="modal-obra">
+    <div class="modal modal-obra" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal-cabecalho">
+        <h2 id="modal-titulo">Nova Obra</h2>
+        <button class="modal-fechar" id="btn-fechar-modal" title="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+
+      <form id="form-obra">
+        <input type="hidden" id="obra-id">
+
+        <ol class="wizard-progresso" id="wizard-progresso" aria-label="Etapas do cadastro">
+          <li class="ativo" data-step-indicator="1" aria-current="step"><span>1</span> Dados da obra</li>
+          <li data-step-indicator="2"><span>2</span> Responsável</li>
+          <li data-step-indicator="3"><span>3</span> Revisão</li>
+        </ol>
+
+        <section class="wizard-step ativo" data-wizard-step="1" aria-labelledby="wizard-titulo-1">
+          <h3 id="wizard-titulo-1">Dados da obra</h3>
+          <div class="campo">
+            <label for="obra-interessado">Interessado</label>
+            <input type="text" id="obra-interessado" required aria-describedby="erro-obra-interessado">
+            <small class="erro-campo" id="erro-obra-interessado"></small>
+          </div>
+
+          <div class="campo">
+            <label for="obra-tipo">Tipo de Proposta</label>
+            <textarea id="obra-tipo" rows="2" required placeholder="Ex: Projeto e construção de subestação..." aria-describedby="erro-obra-tipo"></textarea>
+            <small class="erro-campo" id="erro-obra-tipo"></small>
+            <div class="sugestao-ia-acoes">
+              <button type="button" class="btn btn-sugestao-ia" id="btn-sugerir-tipo-proposta">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"></path><path d="m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z"></path></svg>
+                <span id="texto-btn-sugerir-tipo-proposta">Gerar sugestão com IA</span>
+              </button>
+              <small class="sugestao-ia-status" id="status-sugestao-tipo-proposta" role="status" aria-live="polite"></small>
+            </div>
+            <div class="sugestao-ia-resultado" id="resultado-sugestao-tipo-proposta" hidden>
+              <p class="sugestao-ia-texto" id="sugestao-tipo-proposta" aria-live="polite"></p>
+              <button type="button" class="btn btn-usar-sugestao" id="btn-usar-sugestao-tipo-proposta">Usar sugestão</button>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="obra-responsavel">Responsável pela Empresa</label>
+            <input type="text" id="obra-responsavel" required aria-describedby="erro-obra-responsavel">
+            <small class="erro-campo" id="erro-obra-responsavel"></small>
+          </div>
+
+          <div class="campo">
+            <label for="obra-observacao-geral">Observações gerais (Obs_Geral)</label>
+            <textarea id="obra-observacao-geral" rows="3" placeholder="Registre informações para consulta futura..."></textarea>
+          </div>
+
+          <div class="campo-linha">
+            <div class="campo">
+              <label for="obra-telefone">Telefone</label>
+              <input type="text" id="obra-telefone">
+            </div>
+            <div class="campo">
+              <label for="obra-endereco">Endereço</label>
+              <input type="text" id="obra-endereco">
+            </div>
+          </div>
+
+          <div class="campo-linha">
+            <div class="campo">
+              <label for="obra-data-solicitacao">Data de Solicitação</label>
+              <input type="date" id="obra-data-solicitacao" aria-describedby="erro-obra-data-solicitacao">
+              <small class="erro-campo" id="erro-obra-data-solicitacao"></small>
+            </div>
+            <div class="campo">
+              <label for="obra-status">Status</label>
+              <select id="obra-status" required>
+                <option value="CADASTRADA">CADASTRADA</option>
+                <option value="ELABORAÇÃO DA PROPOSTA">ELABORAÇÃO DA PROPOSTA</option>
+                <option value="PROPOSTA ENVIADA">PROPOSTA ENVIADA</option>
+                <option value="CANCELADO">CANCELADO</option>
+                <option value="ANALISE ENERGISA">ANALISE ENERGISA</option>
+                <option value="CONTRATO EM ANDAMENTO">CONTRATO EM ANDAMENTO</option>
+                <option value="CONTRATO ENCERRADO">CONTRATO ENCERRADO</option>
+                <option value="AGUARDANDO PAGAMENTO">AGUARDANDO PAGAMENTO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="obra-cadastro">Data de cadastro</label>
+            <input type="text" id="obra-cadastro" disabled placeholder="Automático">
+          </div>
+        </section>
+
+        <section class="wizard-step" data-wizard-step="2" aria-labelledby="wizard-titulo-2" hidden>
+          <h3 id="wizard-titulo-2">Responsável pela obra — DINENG</h3>
+          <div class="alternancia-responsavel" role="group" aria-label="Modo de seleção">
+            <button type="button" class="ativo" data-responsavel-mode="lista" aria-pressed="true">Buscar na lista</button>
+            <button type="button" data-responsavel-mode="matricula" aria-pressed="false">Informar matrícula</button>
+          </div>
+
+          <div id="responsavel-modo-lista">
+            <div class="campo combobox-responsavel">
+              <label for="obra-responsavel-dineng">Responsável DINENG</label>
+              <input type="hidden" id="obra-responsavel-dineng-id">
+              <input type="text" id="obra-responsavel-dineng" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="responsavel-opcoes" aria-describedby="erro-obra-responsavel-dineng" autocomplete="off" placeholder="Digite nome, matrícula ou e-mail">
+              <small class="erro-campo" id="erro-obra-responsavel-dineng"></small>
+              <ul id="responsavel-opcoes" class="combobox-opcoes" role="listbox" hidden></ul>
+              <div id="responsavel-selecionado" class="responsavel-selecionado" hidden>
+                <span id="responsavel-selecionado-texto"></span>
+                <button type="button" id="limpar-responsavel" aria-label="Limpar responsável">Trocar</button>
+              </div>
+              <p id="responsavel-busca-status" class="texto-ajuda" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div id="responsavel-modo-matricula" hidden>
+            <div class="campo">
+              <label for="responsavel-matricula">Matrícula</label>
+              <div class="busca-matricula">
+                <input type="text" id="responsavel-matricula" inputmode="numeric" maxlength="10" placeholder="4 a 10 dígitos" aria-describedby="erro-responsavel-matricula">
+                <button type="button" class="btn" id="buscar-matricula">Buscar</button>
+              </div>
+              <small class="erro-campo" id="erro-responsavel-matricula"></small>
+            </div>
+            <div id="resultado-matricula" class="resultado-matricula" aria-live="polite" hidden></div>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-wizard-step="3" aria-labelledby="wizard-titulo-3" hidden>
+          <h3 id="wizard-titulo-3">Revise os dados</h3>
+          <dl id="resumo-obra" class="resumo-obra"></dl>
+          <p class="aviso-autoria">A autoria do cadastro será registrada automaticamente com seu usuário autenticado.</p>
+        </section>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-secundario" id="btn-cancelar">Cancelar</button>
+          <button type="button" class="btn-secundario" id="btn-etapa-anterior" hidden>Voltar</button>
+          <button type="button" class="btn" id="btn-continuar">Continuar</button>
+          <button type="submit" class="btn" id="btn-salvar-obra" hidden>Salvar obra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="toast-obras" class="toast-obras" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===== Modal: detalhes completos da obra ===== -->
+  <div class="modal-fundo" id="modal-detalhes-obra">
+    <section class="modal modal-detalhes-obra" role="dialog" aria-modal="true" aria-labelledby="detalhes-obra-titulo">
+      <div class="modal-cabecalho">
+        <h2 id="detalhes-obra-titulo">Detalhes da obra</h2>
+        <button type="button" class="modal-fechar" id="btn-fechar-detalhes-obra" title="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+
+      <div class="detalhes-status-atual">
+        <span class="rotulo-pequeno">Status atual:</span>
+        <span id="detalhes-obra-status"></span>
+      </div>
+      <dl id="detalhes-obra-campos" class="detalhes-obra-campos"></dl>
+
+      <section class="detalhes-observacoes" aria-labelledby="detalhes-observacoes-titulo">
+        <div class="detalhes-observacoes-cabecalho">
+          <h3 id="detalhes-observacoes-titulo">Observações gerais</h3>
+          <button type="button" class="btn-acao" id="btn-nova-observacao-detalhes" title="Adicionar observação" aria-label="Adicionar observação"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+        </div>
+        <form id="form-nova-observacao-detalhes" class="form-nova-observacao" hidden>
+          <label for="texto-nova-observacao">Nova observação</label>
+          <textarea id="texto-nova-observacao" rows="3" maxlength="5000" required placeholder="Escreva uma observação para esta obra..."></textarea>
+          <div class="form-nova-observacao-acoes">
+            <span id="erro-nova-observacao" class="erro-campo" role="status" aria-live="polite"></span>
+            <button type="button" class="btn-secundario" id="btn-cancelar-nova-observacao">Cancelar</button>
+            <button type="submit" class="btn" id="btn-salvar-nova-observacao">Salvar observação</button>
+          </div>
+        </form>
+        <div id="detalhes-obra-observacoes" class="detalhes-observacoes-lista" role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="modal-acoes">
+        <button type="button" class="btn-secundario" id="btn-fechar-detalhes-acao">Fechar</button>
+        <button type="button" class="btn" id="btn-avancar-detalhes">Avançar status</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Modal: Avançar status (sequência da aba status_geral) ===== -->
+  <div class="modal-fundo" id="modal-status">
+    <div class="modal modal-status">
+      <div class="modal-cabecalho">
+        <h2>Avançar Status</h2>
+        <button class="modal-fechar" id="btn-fechar-modal-status" title="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+
+      <div class="status-atual-bloco">
+        <span class="modal-status-obra" id="status-obra-nome"></span>
+        <div class="status-linha">
+          <span class="rotulo-pequeno">Status atual:</span>
+          <span id="status-atual-display"></span>
+        </div>
+      </div>
+
+      <div class="status-divisor"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg> Próximo status na sequência</div>
+
+      <!-- Um botão por status possível (gerado pelo obras.js) -->
+      <div class="status-opcoes" id="status-opcoes"></div>
+      <div class="status-progresso" id="status-progresso" role="status" aria-live="polite" hidden>
+        <span class="status-progresso-spinner" aria-hidden="true"></span>
+        <span id="status-progresso-texto">Atualizando status...</span>
+      </div>
+      <form id="form-dados-status" class="form-dados-status" hidden>
+        <h3 id="status-dados-titulo"></h3>
+        <div class="campo" id="status-data-envio-campo" hidden>
+          <label for="status-data-envio">Data de envio da proposta</label>
+          <input type="date" id="status-data-envio" required>
+        </div>
+        <small id="status-dados-erro" class="erro-campo" role="status" aria-live="polite"></small>
+        <div class="modal-acoes">
+          <button type="button" class="btn-secundario" id="btn-voltar-status-opcoes">Voltar</button>
+          <button type="submit" class="btn" id="btn-confirmar-dados-status">Confirmar status</button>
+        </div>
+      </form>
+
+      <div class="modal-acoes">
+        <button type="button" class="btn-secundario" id="btn-cancelar-status">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Histórico de mudanças de status ===== -->
+  <div class="modal-fundo" id="modal-historico">
+    <div class="modal modal-historico">
+      <div class="modal-cabecalho">
+        <h2>Histórico de Status</h2>
+        <button class="modal-fechar" id="btn-fechar-modal-historico" title="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+
+      <div class="status-atual-bloco">
+        <span class="modal-status-obra" id="historico-obra-nome"></span>
+      </div>
+
+      <!-- Linha do tempo (gerada pelo obras.js) -->
+      <div class="historico-lista" id="historico-lista"></div>
+
+      <div class="modal-acoes">
+        <button type="button" class="btn-secundario" id="btn-cancelar-historico">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/icones.js"></script>
+  <script src="../js/busca-responsaveis.js"></script>
+  <script src="../js/obras.js"></script>
+  <script src="../js/obras-ia.js"></script>
+</body>
+</html>

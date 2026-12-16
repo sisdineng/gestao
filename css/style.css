@@ -1,0 +1,2225 @@
+/* ===== Estilos globais ===== */
+:root {
+  /* Paleta — ajuste aqui e o sistema inteiro muda */
+  /* Identidade DINENG (manual de marca): azul-marinho #000F52 e azul #2771F4 */
+  --cor-primaria: #2771f4;
+  --cor-primaria-escura: #000f52;
+  --cor-fundo: #f4f6f9;
+  --cor-card: #ffffff;
+  --cor-texto: #1f2937;
+  --cor-texto-suave: #6b7280;
+  --cor-borda: #e5e7eb;
+  --cor-sucesso: #16a34a;
+  --cor-erro: #dc2626;
+  --cor-alerta: #f59e0b;
+
+  --raio-borda: 10px;
+  --sombra-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== TEMA ESCURO — Variáveis centralizadas ===== */
+body.tema-escuro {
+  /* Base: azul-marinho da marca (#000f52) como fundo profundo */
+  --cor-fundo: #000f52;
+  --cor-card: #0a162d;
+  --cor-texto: #f8fafc;        /* Branco puro para máximo contraste */
+  --cor-texto-suave: #cbd5e1;  /* Cinza claro para textos secundários */
+  --cor-borda: #1e2a4a;        /* Bordas sutis no tom da marca */
+  --cor-fundo-hover: #111a3a;  /* Hover de cards/linhas */
+  --cor-fundo-input: #0d1b3a;  /* Fundo de inputs/selects */
+}
+
+/* ===== TEMA ESCURO — Componentes comuns (carregam em todas as páginas) ===== */
+body.tema-escuro .card,
+body.tema-escuro .card-obra,
+body.tema-escuro .secao-gantt,
+body.tema-escuro .modal,
+body.tema-escuro .modal-timeline {
+  background: var(--cor-card);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .conteudo {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro .pagina-titulo {
+  background: var(--cor-card);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .pagina-titulo h1 {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .dashboard-status {
+  color: var(--cor-texto-suave);
+}
+
+/* KPIs */
+body.tema-escuro .grid-kpis .card.kpi {
+  background: var(--cor-card);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .kpi-rotulo {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .kpi-icone {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+/* Gráficos */
+body.tema-escuro .grafico-card {
+  background: var(--cor-card);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .grafico-card h2 {
+  color: var(--cor-texto);
+}
+
+/* Tabelas */
+body.tema-escuro .tabela th,
+body.tema-escuro .tabela td {
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .tabela th {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .tabela tbody tr:hover {
+  background: var(--cor-fundo-hover);
+}
+
+/* Formulários */
+body.tema-escuro .campo label {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .campo input,
+body.tema-escuro .campo select,
+body.tema-escuro .campo textarea {
+  background: var(--cor-fundo-input);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .campo input:focus,
+body.tema-escuro .campo select:focus,
+body.tema-escuro .campo textarea:focus {
+  border-color: var(--cor-primaria);
+}
+
+body.tema-escuro .campo input:disabled {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+/* Botões */
+body.tema-escuro .btn-secundario {
+  color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+body.tema-escuro .btn-acao {
+  background: var(--cor-card);
+  color: var(--cor-texto-suave);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .btn-acao:hover {
+  background: var(--cor-fundo-hover);
+}
+
+/* Etiquetas/Status */
+body.tema-escuro .etiqueta-status {
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .chip {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+/* Kanban */
+body.tema-escuro .kanban-coluna {
+  background: var(--cor-fundo);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .kanban-cartao {
+  background: var(--cor-card);
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .kanban-coluna-cabecalho .coluna-nome {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .coluna-contagem {
+  background: var(--cor-card);
+  color: var(--cor-texto-suave);
+  border-color: var(--cor-borda);
+}
+
+/* Modal */
+body.tema-escuro .modal-fundo {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+body.tema-escuro .modal-cabecalho {
+  border-color: var(--cor-borda);
+}
+
+body.tema-escuro .modal-cabecalho h2 {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .modal-fechar {
+  color: var(--cor-texto-suave);
+}
+
+body.tema-escuro .modal-fechar:hover {
+  background: var(--cor-fundo-hover);
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .modal-acoes .btn-secundario {
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .modal-acoes .btn-secundario:hover {
+  background: var(--cor-fundo-hover);
+}
+
+/* Scrollbar */
+body.tema-escuro ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.tema-escuro ::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+}
+
+body.tema-escuro ::-webkit-scrollbar-thumb {
+  background: var(--cor-borda);
+  border-radius: 4px;
+}
+
+body.tema-escuro ::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-texto-suave);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-size: 15px;
+}
+
+/* ===== Layout interno (sidebar + conteúdo) ===== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.conteudo {
+  flex: 1;
+  padding: 24px 32px;
+  margin-left: 240px; /* largura da sidebar */
+}
+
+/* ===== Cabeçalho da página ===== */
+.pagina-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-primaria);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.pagina-titulo h1 {
+  margin: 0;
+  color: var(--cor-texto);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.pagina-titulo-conteudo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pagina-titulo-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cor-primaria-escura, #000f52), var(--cor-primaria, #2771f4));
+  color: #fff;
+}
+
+.pagina-titulo-icone svg {
+  display: block;
+}
+
+/* Mensagem de status (carregando/erro) da página */
+.dashboard-status {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+/* Animação de spinner para carregando */
+.dashboard-status.carregando::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--cor-borda);
+  border-top-color: var(--cor-primaria);
+  border-radius: 50%;
+  animation: dashboard-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes dashboard-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Estado "Atualizado" com check animado */
+.dashboard-status.atualizado {
+  color: var(--cor-sucesso);
+  font-weight: 500;
+}
+
+.dashboard-status.atualizado::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cor-sucesso);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") center/contain no-repeat;
+  animation: dashboard-check-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes dashboard-check-pop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Estado de erro */
+.dashboard-status.erro {
+  color: var(--cor-erro);
+  font-weight: 500;
+}
+
+.dashboard-status.erro::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cor-erro);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E") center/contain no-repeat;
+  flex-shrink: 0;
+}
+
+/* Tema escuro */
+body.tema-escuro .dashboard-status {
+  color: var(--cor-texto-suave);
+}
+
+/* ===== Cards ===== */
+.card {
+  background: var(--cor-card);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-card);
+  padding: 20px;
+}
+
+.grid-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi .kpi-rotulo {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.kpi .kpi-valor {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ===== Ícone dos indicadores ===== */
+.card.kpi {
+  border-left: 4px solid var(--cor-borda);
+}
+
+.kpi-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  margin-bottom: 8px;
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+  transition: transform 0.2s ease;
+}
+
+.card.kpi:hover .kpi-icone {
+  transform: scale(1.08);
+}
+
+.card.kpi .kpi-rotulo,
+.card.kpi .kpi-valor {
+  display: block;
+}
+
+/* Obras Ativas — azul da marca */
+.kpi-azul {
+  border-left-color: #2771f4;
+}
+.kpi-azul .kpi-icone {
+  background: rgba(39, 113, 244, 0.12);
+  color: #2771f4;
+}
+.kpi-azul .kpi-valor { color: #2771f4; }
+
+/* Tarefas Pendentes — âmbar */
+.kpi-ambar {
+  border-left-color: #f59e0b;
+}
+.kpi-ambar .kpi-icone {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+.kpi-ambar .kpi-valor { color: #b45309; }
+
+/* Tarefas Concluídas — verde */
+.kpi-verde {
+  border-left-color: #16a34a;
+}
+.kpi-verde .kpi-icone {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+}
+.kpi-verde .kpi-valor { color: #16a34a; }
+
+/* Progresso Médio — roxo */
+.kpi-roxo {
+  border-left-color: #8b5cf6;
+}
+.kpi-roxo .kpi-icone {
+  background: rgba(139, 92, 246, 0.12);
+  color: #7c3aed;
+}
+.kpi-roxo .kpi-valor { color: #7c3aed; }
+
+/* Tema escuro: ícones levemente mais claros para contraste */
+body.tema-escuro .kpi-azul .kpi-icone,
+body.tema-escuro .kpi-ambar .kpi-icone,
+body.tema-escuro .kpi-verde .kpi-icone,
+body.tema-escuro .kpi-roxo .kpi-icone {
+  color: #e2e8f0;
+}
+
+/* ===== Grid de gráficos do dashboard ===== */
+.grid-graficos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.grafico-card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--cor-texto);
+}
+
+.grafico-card canvas {
+  width: 100%;
+  height: 260px;
+  display: block;
+}
+
+.grafico-card.grafico-largo canvas {
+  height: 300px;
+}
+
+@media (max-width: 960px) {
+  .grid-graficos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Botões ===== */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--cor-primaria);
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+}
+
+/* Botões de ação da tabela */
+.btn-acao {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.btn-acao:hover {
+  background: var(--cor-fundo);
+}
+
+.btn-acao.excluir:hover {
+  background: #fdecea;
+}
+
+/* ===== Formulários ===== */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campo-label-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.prioridade-indicador {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.prioridade-select.prio-alta {
+  border-color: #fca5a5;
+  background-color: #fff7f7;
+  color: #b91c1c;
+}
+
+.prioridade-select.prio-media {
+  border-color: #fdba74;
+  background-color: #fffaf5;
+  color: #c2410c;
+}
+
+.prioridade-select.prio-baixa {
+  border-color: #86efac;
+  background-color: #f4fff7;
+  color: #15803d;
+}
+
+.prioridade-indicador.prio-alta { background: #fee2e2; color: #b91c1c; }
+.prioridade-indicador.prio-media { background: #ffedd5; color: #c2410c; }
+.prioridade-indicador.prio-baixa { background: #dcfce7; color: #15803d; }
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--cor-primaria);
+}
+
+.campo input:disabled {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+/* Dois campos lado a lado (usado no modal) */
+.campo-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.planner-datas-resumo {
+  margin-top: 2px;
+}
+
+.planner-abas {
+  display: flex;
+  gap: 8px;
+  margin: -4px 0 18px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.planner-aba {
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.planner-aba.ativa {
+  border-bottom-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.planner-painel-aba[hidden] {
+  display: none;
+}
+
+.planner-painel-aba {
+  min-height: 180px;
+}
+
+.planner-predecessora-ajuda,
+.planner-predecessora-descricao,
+.planner-execucao-ajuda {
+  display: block;
+  margin-top: 7px;
+  color: var(--cor-texto-suave);
+  font-size: 12px;
+}
+
+.planner-predecessora-descricao {
+  line-height: 1.5;
+}
+
+.modal.planner-modal {
+  width: calc(100vw - 48px);
+  max-width: 1000px;
+}
+
+.modal.planner-modal-eap {
+  max-width: 760px;
+}
+
+.planner-eap-lista-campo {
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0;
+}
+
+.planner-eap-lista-campo legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.planner-eap-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.planner-eap-grupo {
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.planner-eap-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.planner-eap-atividades {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0 24px;
+  color: var(--cor-texto-suave);
+  font-size: 13px;
+}
+
+#painel-tarefa-prevista {
+  padding: 4px 2px 0;
+}
+
+#painel-tarefa-prevista > .campo-linha {
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+#painel-tarefa-prevista > .campo-linha .campo {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: #fff;
+}
+
+#painel-tarefa-prevista > .campo-linha label {
+  color: #475569;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+#painel-tarefa-prevista > .campo-linha input {
+  min-height: 42px;
+  background: #f8fafc;
+}
+
+.planner-previsao-automatica {
+  padding: 14px 16px;
+  margin: 0 0 20px;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--raio-borda);
+  background: #eff6ff;
+}
+
+.planner-previsao-automatica label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1e3a8a;
+  font-size: 14px;
+}
+
+.planner-previsao-automatica input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--cor-primaria);
+}
+
+.planner-previsao-automatica small {
+  margin-left: 26px;
+  line-height: 1.5;
+}
+
+.planner-previsao-automatica #planner-previsao-aviso:not(:empty) {
+  color: var(--cor-erro);
+  font-weight: 600;
+}
+
+#painel-tarefa-prevista > .campo:last-child {
+  padding: 16px;
+  margin: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: #fff;
+}
+
+#painel-tarefa-prevista .campo-label-linha {
+  margin-bottom: 12px;
+}
+
+#painel-tarefa-prevista .planner-predecessoras-cabecalho {
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+#painel-tarefa-prevista .campo-label-linha > label {
+  font-size: 15px;
+}
+
+.planner-adicionar-predecessora {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.planner-adicionar-predecessora:hover {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(26, 115, 232, 0.2);
+}
+
+.planner-adicionar-predecessora:focus-visible,
+.planner-remover-predecessora:focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.2);
+  outline-offset: 2px;
+}
+
+.planner-tabela-predecessoras-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+.planner-tabela-predecessoras {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  table-layout: fixed;
+}
+
+.planner-tabela-predecessoras th:nth-child(1),
+.planner-tabela-predecessoras td:nth-child(1) {
+  width: 38%;
+}
+
+.planner-tabela-predecessoras th:nth-child(2),
+.planner-tabela-predecessoras td:nth-child(2) {
+  width: 29%;
+}
+
+.planner-tabela-predecessoras th:nth-child(3),
+.planner-tabela-predecessoras td:nth-child(3) {
+  width: 19%;
+}
+
+.planner-tabela-predecessoras th:nth-child(4),
+.planner-tabela-predecessoras td:nth-child(4) {
+  width: 14%;
+}
+
+.planner-tabela-predecessoras th,
+.planner-tabela-predecessoras td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+.planner-tabela-predecessoras th {
+  background: #f8fafc;
+  color: var(--cor-texto-suave);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.planner-tabela-predecessoras tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.planner-tabela-predecessoras tbody tr:hover {
+  background: #f8fafc;
+}
+
+.planner-tabela-predecessoras select,
+.planner-tabela-predecessoras input {
+  width: 100%;
+  min-width: 100px;
+  min-height: 38px;
+  padding: 7px 9px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 13px;
+}
+
+.planner-tabela-predecessoras select:focus,
+.planner-tabela-predecessoras input:focus {
+  border-color: var(--cor-primaria);
+  outline: 2px solid rgba(26, 115, 232, 0.12);
+}
+
+.planner-adicionar-predecessora,
+.planner-remover-predecessora {
+  white-space: nowrap;
+}
+
+.planner-remover-predecessora {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-color: #fecaca;
+  border-radius: 8px;
+  background: #fff7f7;
+  color: #b91c1c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.planner-remover-predecessora:hover {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+#tarefa-predecessora-ajuda {
+  line-height: 1.5;
+}
+
+.campo-percentual-execucao {
+  max-width: 240px;
+  margin-top: 18px;
+}
+
+.campo-data-resumo output {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: #f8fafc;
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.percentual-campo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.percentual-campo input {
+  width: 100%;
+}
+
+.percentual-campo span {
+  color: var(--cor-texto-suave);
+  font-weight: 700;
+}
+
+.planner-cronograma-aviso {
+  margin: -8px 0 12px;
+  color: var(--cor-erro);
+  font-size: 12px;
+}
+
+/* ===== Tabelas ===== */
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela th {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+}
+
+/* Texto longo na tabela (ex: tipo de proposta) */
+.texto-longo {
+  display: inline-block;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* ===== Etiqueta genérica (ativo/inativo) ===== */
+.etiqueta {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.etiqueta.ativo {
+  background: #dcfce7;
+  color: var(--cor-sucesso);
+}
+
+.etiqueta.inativo {
+  background: #fee2e2;
+  color: var(--cor-erro);
+}
+
+/* ===== Etiquetas de status das obras ===== */
+.etiqueta-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.st-cadastrada   { background: #e0e7ff; color: #4338ca; }
+.st-elaboracao   { background: #fef3c7; color: #b45309; }
+.st-proposta     { background: #dbeafe; color: #1d4ed8; }
+.st-cancelado    { background: #fee2e2; color: #b91c1c; }
+.st-analise      { background: #f3e8ff; color: #7e22ce; }
+.st-andamento    { background: #dcfce7; color: #15803d; }
+.st-encerrado    { background: #d1fae5; color: #047857; }
+.st-pagamento    { background: #ffedd5; color: #c2410c; }
+
+/* Status de tarefa (planner) — mesma pílula da tela obras */
+.etiqueta-status.st-iniciar   { background: #f3f4f6; color: var(--cor-texto-suave); }
+.etiqueta-status.st-concluido { background: #dcfce7; color: var(--cor-sucesso); }
+
+.kanban-coluna-cabecalho .etiqueta-status { margin-right: auto; }
+
+/* ===== Planner — acabamento dos ícones ===== */
+
+/* SVGs da biblioteca: não encolhem e ficam alinhados ao texto */
+.icone-svg {
+  flex-shrink: 0;
+  vertical-align: -3px;
+}
+
+/* Chips do cartão: ícone e texto alinhados */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Rodapé do cartão: cada informação vira uma linha flex com ícone alinhado */
+.cartao-rodape span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Ações do cartão: mesmo padrão dos botões de ação da tela obras */
+.cartao-acoes .btn-acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cartao-acoes .btn-acao svg {
+  display: block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cartao-acoes .btn-acao:hover svg {
+  transform: scale(1.12);
+}
+
+/* Título do Kanban e lista de obras: ícone alinhado ao nome */
+#kanban-obra-nome,
+.obra-nome {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.obra-item .obra-nome svg { color: var(--cor-texto-suave); }
+.obra-item.ativo .obra-nome svg { color: var(--cor-primaria); }
+
+/* Indicador de prioridade do modal com ícone alinhado */
+.prioridade-indicador {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Abas do modal: ícone acompanha o título, mais forte na aba ativa */
+.planner-aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.planner-aba svg { opacity: 0.7; }
+.planner-aba.ativa svg { opacity: 1; }
+
+/* ===== Seletor de tipo de tarefa (ícones e cores) ===== */
+
+/* O select nativo fica oculto; o formulário continua lendo o seu valor */
+.tipo-select-nativo { display: none; }
+
+.tipo-seletor { position: relative; }
+
+.tipo-seletor-botao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background: var(--cor-card);
+  font: inherit;
+  color: var(--cor-texto);
+  cursor: pointer;
+  text-align: left;
+}
+
+.tipo-seletor-botao:hover { border-color: var(--cor-primaria); }
+
+.tipo-seletor-botao .icone-svg:last-child {
+  margin-left: auto;
+  color: var(--cor-texto-suave);
+}
+
+.tipo-seletor-nome {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Selo quadrado que abriga o ícone do tipo */
+.tipo-selo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+/* Painel de opções */
+.tipo-seletor-painel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  padding: 4px;
+}
+
+.tipo-seletor-opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--cor-texto);
+  cursor: pointer;
+  text-align: left;
+}
+
+.tipo-seletor-opcao:hover { background: var(--cor-fundo); }
+.tipo-seletor-opcao.ativa { background: #e8f0fe; color: var(--cor-primaria); font-weight: 600; }
+
+/* Cores por tipo — mesma paleta das etiquetas de status da tela obras */
+.tipo-cor-1 { background: #dbeafe; color: #1d4ed8; }  /* Levantamento de Campo */
+.tipo-cor-2 { background: #fef3c7; color: #b45309; }  /* Elaboração de Projeto */
+.tipo-cor-3 { background: #f3e8ff; color: #7e22ce; }  /* Projeto em Análise */
+.tipo-cor-4 { background: #ffedd5; color: #c2410c; }  /* Cotação/Aquisição de Materiais */
+.tipo-cor-5 { background: #dcfce7; color: #15803d; }  /* Execução da Obra */
+.tipo-cor-6 { background: #e0e7ff; color: #4338ca; }  /* Solicitação de Comissionamento */
+.tipo-cor-7 { background: #d1fae5; color: #047857; }  /* Análise de Comissionamento */
+.tipo-cor-8 { background: #fce7f3; color: #be185d; }  /* Elaboração de Proposta */
+.tipo-cor-0 { background: var(--cor-fundo); color: var(--cor-texto-suave); }
+
+/* ===== Planner — organização da tela inicial ===== */
+
+/* Cabeçalho da página com subtítulo */
+.pagina-subtitulo {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+.planner-pagina .pagina-titulo h1 { font-size: 21px; }
+
+/* Layout: sidebar um pouco mais larga e mais respiro entre os blocos */
+.planner-pagina .planner-layout {
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+#planner-layout[hidden] {
+  display: none;
+}
+
+/* --- Lista de obras (sidebar) --- */
+.planner-pagina .lista-obras-titulo {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+  margin-bottom: 10px;
+}
+
+.planner-pagina .obra-item {
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-borda);
+  margin-bottom: 2px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.planner-pagina .obra-item:hover { background: var(--cor-fundo); }
+
+.planner-pagina .obra-item.ativo {
+  background: #e8f0fe;
+  border-color: rgba(39, 113, 244, 0.35);
+}
+
+/* Nome da obra: quebra em duas linhas em vez de cortar com reticências */
+.planner-pagina .obra-nome {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 13px;
+}
+
+.planner-pagina .obra-nome svg { margin-top: 1px; }
+
+.planner-pagina .obra-nome strong {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+}
+
+.planner-pagina .obra-item.ativo .obra-nome strong { color: var(--cor-primaria); }
+
+.planner-pagina .obra-contagem {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 2px 9px;
+}
+
+/* --- Colunas do Kanban --- */
+.planner-pagina .kanban { gap: 14px; }
+
+.planner-pagina .kanban-coluna {
+  flex-basis: 340px;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 12px;
+}
+
+.planner-pagina .kanban-coluna-corpo { gap: 10px; }
+
+/* --- Cartões de tarefa --- */
+.planner-pagina .kanban-cartao {
+  background: var(--cor-card);
+  border-radius: var(--raio-borda);
+  padding: 12px 14px;
+}
+
+.planner-pagina .cartao-nome {
+  font-size: 13.5px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.planner-pagina .cartao-chips {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.planner-pagina .chip {
+  font-size: 10.5px;
+  padding: 3px 9px;
+}
+
+.planner-pagina .cartao-rodape {
+  gap: 6px 14px;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* Volta ao layout em coluna única em telas menores */
+@media (max-width: 1024px) {
+  .planner-pagina .planner-layout { grid-template-columns: 1fr; }
+}
+
+/* ===== Planner — transições de tela ===== */
+
+@keyframes plannerEntrada {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Entrada em cascata: título → sidebar → quadro */
+.planner-pagina .pagina-titulo { animation: plannerEntrada 0.22s ease both; }
+.planner-pagina .lista-obras   { animation: plannerEntrada 0.28s ease 0.04s both; }
+.planner-pagina .kanban-area   { animation: plannerEntrada 0.30s ease 0.08s both; }
+
+/* Quadro do Kanban esmaece enquanto recarrega os dados */
+.planner-pagina #kanban { transition: opacity 0.18s ease; }
+
+.kanban-atualizando {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: saturate(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planner-pagina .pagina-titulo,
+  .planner-pagina .lista-obras,
+  .planner-pagina .kanban-area { animation: none; }
+  .planner-pagina #kanban { transition: none; }
+  .kanban-atualizando { filter: none; }
+}
+
+/* ===== Barra de filtros ===== */
+.barra-filtros {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.barra-filtros input,
+.barra-filtros select {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.barra-filtros input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.barra-filtros input:focus,
+.barra-filtros select:focus {
+  border-color: var(--cor-primaria);
+}
+
+/* ===== Modal ===== */
+.modal-fundo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-fundo.aberto {
+  display: flex;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 560px;
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-cabecalho h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-fechar {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--cor-texto-suave);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.modal-fechar:hover {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.modal-acoes .btn-secundario {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== Modal de avanço de status ===== */
+.modal-status {
+  max-width: 460px;
+}
+
+.status-atual-bloco {
+  background: var(--cor-fundo);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.modal-status-obra {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.status-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.rotulo-pequeno {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.status-divisor {
+  text-align: center;
+  margin: 16px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.status-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Botão de opção de próximo status */
+.btn-status-opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-borda);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.btn-status-opcao:hover {
+  background: #f0f6ff;
+  border-color: var(--cor-primaria);
+}
+
+/* Cor da borda esquerda = cor do status (mesma lógica das etiquetas) */
+.btn-status-opcao.st-cadastrada { border-left-color: #4338ca; }
+.btn-status-opcao.st-elaboracao { border-left-color: #b45309; }
+.btn-status-opcao.st-proposta   { border-left-color: #1d4ed8; }
+.btn-status-opcao.st-cancelado  { border-left-color: #b91c1c; }
+.btn-status-opcao.st-analise    { border-left-color: #7e22ce; }
+.btn-status-opcao.st-andamento  { border-left-color: #15803d; }
+.btn-status-opcao.st-encerrado  { border-left-color: #047857; }
+.btn-status-opcao.st-pagamento  { border-left-color: #c2410c; }
+
+.btn-status-opcao .icone-status {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.btn-status-opcao .info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.btn-status-opcao .nome-status {
+  font-weight: 600;
+}
+
+.btn-status-opcao .prazo-status {
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+}
+
+/* ===== Modal de histórico de status ===== */
+.modal-historico {
+  max-width: 500px;
+}
+
+.historico-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 16px;
+}
+
+.historico-item {
+  display: flex;
+  gap: 14px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+/* Linha vertical conectando os itens (timeline) */
+.historico-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background: var(--cor-borda);
+}
+
+/* Bolinha colorida do status de destino */
+.historico-marcador {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--cor-borda);
+  z-index: 1;
+}
+
+.historico-marcador.st-cadastrada { background: #4338ca; }
+.historico-marcador.st-elaboracao { background: #b45309; }
+.historico-marcador.st-proposta   { background: #1d4ed8; }
+.historico-marcador.st-cancelado  { background: #b91c1c; }
+.historico-marcador.st-analise    { background: #7e22ce; }
+.historico-marcador.st-andamento,
+.historico-marcador.st-andamento-tarefa { background: #1d4ed8; }
+.historico-marcador.st-encerrado  { background: #047857; }
+.historico-marcador.st-pagamento  { background: #c2410c; }
+.historico-marcador.st-concluido  { background: #16a34a; }
+.historico-marcador.st-iniciar    { background: #6b7280; }
+
+.historico-conteudo {
+  flex: 1;
+}
+
+.historico-transicao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.historico-seta {
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.historico-data {
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+  margin-top: 4px;
+}
+
+.historico-vazio {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+/* ===== Planner Kanban ===== */
+.planner-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.lista-obras {
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+.lista-obras-titulo {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.obra-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--cor-texto);
+}
+
+.obra-item:hover {
+  background: var(--cor-fundo);
+}
+
+.obra-item.ativo {
+  background: #e8f0fe;
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+.obra-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.obra-contagem {
+  background: var(--cor-borda);
+  color: var(--cor-texto-suave);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.kanban-area {
+  min-width: 0;
+}
+
+.kanban-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.kanban-dica {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+.planner-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.planner-filtros label {
+  color: var(--cor-texto-suave);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.planner-filtros select {
+  min-width: 180px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 13px;
+}
+
+.planner-filtros select:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+/* ===== Status de tarefa (Planner) — design próprio =====
+   Cada status tem uma cor distinta: À Iniciar (cinza-azulado),
+   Em Andamento (azul) e Concluído (verde). */
+.planner-pagina .etiqueta-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.planner-pagina .etiqueta-status::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+.planner-pagina .etiqueta-status.st-iniciar {
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.planner-pagina .etiqueta-status.st-andamento {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.planner-pagina .etiqueta-status.st-concluido {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  border-color: #86efac;
+  color: #15803d;
+}
+
+/* ===== Prioridades (Planner) — chips com acabamento ===== */
+.planner-pagina .chip-prio {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.planner-pagina .chip-prio-alta {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.planner-pagina .chip-prio-media {
+  background: linear-gradient(135deg, #ffedd5, #fed7aa);
+  border-color: #fdba74;
+  color: #c2410c;
+}
+
+.planner-pagina .chip-prio-baixa {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.planner-pagina .chip-prio-indefinida {
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  border-color: #d1d5db;
+  color: #4b5563;
+}
+
+/* Borda lateral da linha da tabela na cor da prioridade */
+.planner-pagina .planner-tabela tbody tr {
+  border-left: 3px solid transparent;
+}
+
+.planner-pagina .planner-tabela tbody tr.prio-linha-alta { border-left-color: #ef4444; }
+.planner-pagina .planner-tabela tbody tr.prio-linha-media { border-left-color: #f97316; }
+.planner-pagina .planner-tabela tbody tr.prio-linha-baixa { border-left-color: #22c55e; }
+.planner-pagina .planner-tabela tbody tr.prio-linha-indefinida { border-left-color: #d1d5db; }
+
+/* Tema escuro: mantém o contraste dos gradiente e bordas */
+body.tema-escuro .planner-pagina .etiqueta-status.st-iniciar {
+  background: linear-gradient(135deg, #334155, #1e293b);
+  border-color: #475569;
+  color: #cbd5e1;
+}
+
+body.tema-escuro .planner-pagina .etiqueta-status.st-andamento {
+  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  border-color: #3b82f6;
+  color: #dbeafe;
+}
+
+body.tema-escuro .planner-pagina .etiqueta-status.st-concluido {
+  background: linear-gradient(135deg, #14532d, #166534);
+  border-color: #22c55e;
+  color: #dcfce7;
+}
+
+body.tema-escuro .planner-pagina .etiqueta-status::before {
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+
+body.tema-escuro .planner-pagina .chip-prio-alta {
+  background: linear-gradient(135deg, #7f1d1d, #991b1b);
+  border-color: #b91c1c;
+  color: #fecaca;
+}
+
+body.tema-escuro .planner-pagina .chip-prio-media {
+  background: linear-gradient(135deg, #7c2d12, #9a3412);
+  border-color: #c2410c;
+  color: #fed7aa;
+}
+
+body.tema-escuro .planner-pagina .chip-prio-baixa {
+  background: linear-gradient(135deg, #14532d, #166534);
+  border-color: #16a34a;
+  color: #bbf7d0;
+}
+
+body.tema-escuro .planner-pagina .chip-prio-indefinida {
+  background: linear-gradient(135deg, #374151, #1f2937);
+  border-color: #4b5563;
+  color: #d1d5db;
+}
+
+/* ===== Alternador de visão (cartões / tabela) ===== */
+.planner-visao-alternar {
+  margin-left: auto;
+  display: inline-flex;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--cor-card);
+}
+
+.planner-visao-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.planner-visao-btn + .planner-visao-btn {
+  border-left: 1px solid var(--cor-borda);
+}
+
+.planner-visao-btn:hover {
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+.planner-visao-btn.ativo {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+.planner-visao-btn:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: -2px;
+}
+
+/* ===== Visão em tabela ===== */
+.planner-tabela-wrap {
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.planner-tabela {
+  width: 100%;
+  font-size: 13px;
+}
+
+.planner-tabela th,
+.planner-tabela td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.planner-tabela .planner-tabela-tarefa {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.planner-tabela-percentual {
+  min-width: 130px;
+}
+
+.planner-tabela-barra {
+  display: inline-block;
+  vertical-align: middle;
+  width: 80px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.planner-tabela-barra-preenchimento {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cor-primaria);
+}
+
+.planner-tabela-acoes {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.planner-tabela-acoes .btn-acao + .btn-acao {
+  margin-left: 6px;
+}
+
+.planner-tabela-vazio {
+  margin: 0;
+  padding: 18px 12px;
+  color: var(--cor-texto-suave);
+  font-size: 13px;
+}
+
+body.tema-escuro .planner-tabela-barra {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.kanban {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+/* O display flex acima sobrescreveria o atributo hidden do navegador;
+   garante que o Kanban desapareça ao alternar para a visão em tabela. */
+.kanban[hidden],
+.planner-tabela-wrap[hidden] {
+  display: none;
+}
+
+.kanban-coluna {
+  flex: 0 0 320px;
+  background: #eef1f5;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 220px);
+}
+
+.kanban-coluna.sobre {
+  outline: 2px dashed var(--cor-primaria);
+  outline-offset: -2px;
+  background: #e8f0fe;
+  box-shadow: inset 0 0 0 2px rgba(26, 115, 232, 0.12);
+}
+
+.kanban-coluna-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.coluna-icone { font-size: 15px; }
+
+.coluna-nome {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coluna-contagem {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+}
+
+.kanban-coluna-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 60px;
+}
+
+.kanban-cartao {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--sombra-card);
+  padding: 10px 12px;
+  cursor: grab;
+  border-left: 4px solid var(--cor-borda);
+  transition: box-shadow 0.15s, transform 0.15s, opacity 0.15s;
+}
+
+.kanban-cartao:hover { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12); transform: translateY(-1px); }
+.kanban-cartao.arrastando { opacity: 0.5; cursor: grabbing; }
+.kanban-cartao.status-salvando { opacity: 0.72; cursor: wait; }
+
+/* Cor da borda e do selo pela prioridade */
+.kanban-cartao.prio-alta { border-left-color: var(--cor-erro); }
+.kanban-cartao.prio-media { border-left-color: var(--cor-alerta); }
+.kanban-cartao.prio-baixa { border-left-color: var(--cor-sucesso); }
+.kanban-cartao.prio-indefinida { border-left-color: var(--cor-texto-suave); }
+
+.cartao-nome {
+  font-size: 13px;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.cartao-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.chip-prio { background: var(--cor-fundo); color: var(--cor-texto-suave); }
+.chip-prio-alta { background: #fee2e2; color: #b91c1c; }
+.chip-prio-media { background: #ffedd5; color: #c2410c; }
+.chip-prio-baixa { background: #dcfce7; color: #15803d; }
+.chip-prio-indefinida { background: #e5e7eb; color: #4b5563; }
+
+/* Chip da etapa (status_tarefas) — azul claro */
+.chip-etapa {
+  background: #dbeafe;
+  color: #1d4ed8;
+  text-transform: none;
+}
+
+/* Chips de status da tarefa (colunas do Kanban) */
+.chip-status.st-concluido { background: #dcfce7; color: var(--cor-sucesso); }
+.chip-status.st-andamento { background: #dbeafe; color: #1d4ed8; }
+.chip-status.st-iniciar   { background: #f3f4f6; color: var(--cor-texto-suave); }
+
+.cartao-rodape {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+  flex-wrap: wrap;
+}
+
+.cartao-rodape span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .planner-filtros {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .planner-filtros select {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Ações do cartão (histórico / editar) */
+.cartao-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 6px;
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .planner-layout { grid-template-columns: 1fr; }
+  .lista-obras { max-height: 220px; }
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 768px) {
+  .conteudo {
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  .pagina-titulo {
+    padding: 14px 16px;
+  }
+
+  .campo-linha {
+    grid-template-columns: 1fr;
+  }
+
+  .modal.planner-modal {
+    width: calc(100vw - 32px);
+    padding: 18px;
+  }
+
+  #painel-tarefa-prevista > .campo-linha .campo {
+    margin-bottom: 0;
+  }
+
+  #painel-tarefa-prevista > .campo-linha {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .planner-previsao-automatica {
+    padding: 12px;
+  }
+
+  #painel-tarefa-prevista > .campo:last-child {
+    padding: 12px;
+  }
+
+  #painel-tarefa-prevista .planner-predecessoras-cabecalho {
+    align-items: flex-start;
+  }
+
+  .planner-adicionar-predecessora {
+    min-height: 36px;
+    padding: 7px 10px;
+  }
+
+  .texto-longo {
+    max-width: 140px;
+  }
+}

@@ -1,0 +1,421 @@
+/* ===== Sidebar ===== */
+:root {
+  --sidebar-largura: 240px;
+  --sidebar-largura-recolhida: 70px;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-largura);
+  background: #ffffff;
+  border-right: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  z-index: 100;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+/* ===== Botão ☰ removido — o logo recolhe/expande ===== */
+.sidebar .btn-toggle {
+  display: none;
+}
+
+/* ===== Logo (também é o botão de recolher/expandir) =====
+   Clicar no logo recolhe, clicar no brasão expande */
+.sidebar .logo {
+  padding: 0 20px 16px;
+  border-bottom: 1px solid var(--cor-borda);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Logo horizontal (expandida) */
+.sidebar .logo img {
+  max-width: 140px;
+  max-height: 44px;
+  object-fit: contain;
+  transition: opacity 0.2s;
+}
+
+/* Brasão (recolhida) — injetado pelo sidebar.js */
+.sidebar .logo .logo-recolhida {
+  display: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* ===== Menu ===== */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 0; /* o slot do ícone já cria o espaçamento — nomes alinhados */
+  padding: 11px 20px;
+  color: var(--cor-texto);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  border-left: 3px solid transparent;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-left-color 0.25s ease,
+    padding-left 0.25s ease;
+  white-space: nowrap;
+}
+
+/* Slot fixo do ícone: todos os nomes começam na mesma coluna */
+.sidebar nav a .menu-icone {
+  width: 34px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* Micro-interação: o ícone desliza levemente ao passar o mouse */
+.sidebar nav a:hover .menu-icone {
+  transform: translateX(3px) scale(1.08);
+  color: var(--cor-primaria);
+}
+
+.sidebar nav a:hover {
+  background: var(--cor-fundo);
+  color: var(--cor-primaria);
+  padding-left: 24px;
+}
+
+/* Item ativo = página atual */
+.sidebar nav a.ativo {
+  background: rgba(39, 113, 244, 0.1);
+  color: var(--cor-primaria);
+  border-left-color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+.sidebar nav a.ativo .menu-icone {
+  color: var(--cor-primaria);
+}
+
+/* ===== Estado recolhido ===== */
+.sidebar.recolhida {
+  width: var(--sidebar-largura-recolhida);
+}
+
+/* Esconde o logo horizontal e exibe o brasão centralizado */
+.sidebar.recolhida .logo img:not(.logo-recolhida) {
+  display: none;
+}
+
+.sidebar.recolhida .logo .logo-recolhida {
+  display: block;
+}
+
+.sidebar.recolhida .logo {
+  padding: 0 0 12px;
+}
+
+.sidebar.recolhida nav a {
+  justify-content: center;
+  padding: 11px 0;
+}
+
+.sidebar.recolhida .menu-texto {
+  display: none;
+}
+
+/* Dica visual: título do link aparece ao passar o mouse (com fade) */
+.sidebar.recolhida nav a:hover::after {
+  content: attr(data-titulo);
+  position: absolute;
+  left: calc(var(--sidebar-largura-recolhida) + 8px);
+  background: #000f52;
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  z-index: 200;
+  white-space: nowrap;
+  animation: tooltip-entrada 0.2s ease;
+}
+
+@keyframes tooltip-entrada {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== Conteúdo acompanha a sidebar ===== */
+body.sidebar-recolhida .conteudo {
+  margin-left: var(--sidebar-largura-recolhida);
+}
+
+.conteudo {
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Rodapé da sidebar ===== */
+.sidebar .sidebar-rodape {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.sidebar .sidebar-rodape a {
+  color: var(--cor-erro);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* =========================================================
+   Bloco do usuário (avatar + nome) — injetado pelo sidebar.js
+   ========================================================= */
+.sidebar-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  transition: background 0.25s ease;
+}
+
+.sidebar-usuario:hover {
+  background: var(--cor-fundo);
+}
+
+.usuario-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(39, 113, 244, 0.1);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-primaria);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.sidebar-usuario:hover .usuario-avatar {
+  transform: scale(1.06);
+}
+
+.usuario-nome {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Alternador de tema (abaixo do usuário) — injetado pelo sidebar.js
+   ========================================================= */
+.btn-tema {
+  display: flex;
+  align-items: center;
+  gap: 0; /* slot fixo do ícone alinha com o menu */
+  width: 100%;
+  padding: 8px 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cor-texto);
+  text-align: left;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.btn-tema:hover {
+  background: var(--cor-fundo);
+  color: var(--cor-primaria);
+}
+
+.btn-tema .tema-icone {
+  width: 34px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Transição suave ao trocar o ícone do tema */
+.btn-tema .tema-icone svg {
+  animation: tema-entrada 0.3s ease;
+}
+
+@keyframes tema-entrada {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* =========================================================
+   Botão Sair: ícone SVG em círculo, igual ao avatar do usuário
+   (o SVG é injetado pelo sidebar.js)
+   ========================================================= */
+.sidebar .sidebar-rodape a#btn-sair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  color: var(--cor-erro);
+}
+
+.sair-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fee2e2;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-erro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.sidebar .sidebar-rodape a#btn-sair:hover .sair-avatar {
+  transform: translateX(3px);
+}
+
+/* ===== Estado recolhido: rodapé organizado ===== */
+.sidebar.recolhida .sidebar-usuario,
+.sidebar.recolhida .btn-tema,
+.sidebar.recolhida .sidebar-rodape a#btn-sair {
+  justify-content: center;
+  padding: 8px 0;
+  gap: 0;
+}
+
+.sidebar.recolhida .usuario-nome,
+.sidebar.recolhida .btn-tema .menu-texto,
+.sidebar.recolhida .sidebar-rodape a#btn-sair .menu-texto {
+  display: none;
+}
+
+/* Tooltips do rodapé quando recolhida */
+.sidebar.recolhida .sidebar-usuario:hover::after,
+.sidebar.recolhida .btn-tema:hover::after,
+.sidebar.recolhida .sidebar-rodape a#btn-sair:hover::after {
+  content: attr(data-titulo);
+  position: absolute;
+  left: calc(var(--sidebar-largura-recolhida) + 8px);
+  background: #000f52;
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  z-index: 200;
+  white-space: nowrap;
+  animation: tooltip-entrada 0.2s ease;
+}
+
+/* =========================================================
+   TEMA ESCURO — usa variáveis centralizadas em style.css
+   Sobrescreve apenas o que é específico da sidebar
+   ========================================================= */
+body.tema-escuro .sidebar {
+  background: var(--cor-card);
+  border-right-color: var(--cor-borda);
+}
+
+body.tema-escuro .sidebar nav a:hover {
+  background: rgba(39, 113, 244, 0.12);
+  color: #7cabf7;
+}
+
+body.tema-escuro .sidebar nav a:hover .menu-icone {
+  color: #7cabf7;
+}
+
+body.tema-escuro .sidebar nav a.ativo {
+  background: rgba(39, 113, 244, 0.2);
+  color: #7cabf7;
+}
+
+body.tema-escuro .sidebar nav a.ativo .menu-icone {
+  color: #7cabf7;
+}
+
+body.tema-escuro .usuario-avatar {
+  background: rgba(39, 113, 244, 0.2);
+  color: #7cabf7;
+}
+
+body.tema-escuro .sair-avatar {
+  background: rgba(220, 38, 38, 0.2);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: static;
+    width: 100% !important;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px;
+    overflow-x: auto;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar nav a {
+    border-left: none;
+    white-space: nowrap;
+  }
+
+  .sidebar .sidebar-rodape {
+    margin-top: 0;
+    border-top: none;
+  }
+
+  body.sidebar-recolhida .conteudo {
+    margin-left: 0;
+  }
+
+  .sidebar-usuario,
+  .btn-tema {
+    padding: 8px 12px;
+  }
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/loading.css">
+  <script src="../js/cache.js" defer></script>
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <button class="btn-toggle" id="btn-toggle" title="Recolher/Expandir menu">☰</button>
+
+      <div class="logo">
+        <img src="../assets/img/logo_login.png" alt="Logo">
+      </div>
+
+      <nav>
+        <a href="dashboard.html" data-pagina="dashboard" data-titulo="Dashboard"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> <span class="menu-texto">Dashboard</span></a>
+        <a href="obras.html" data-pagina="obras" data-titulo="Obra"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> <span class="menu-texto">Obra</span></a>
+        <a href="planner.html" class="ativo" data-pagina="planner" data-titulo="Planner"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> <span class="menu-texto">Planner</span></a>
+        <a href="cronograma.html" data-pagina="cronograma" data-titulo="Cronograma"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> <span class="menu-texto">Cronograma</span></a>
+        <a href="usuarios.html" data-pagina="usuarios" data-titulo="Usuários"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> <span class="menu-texto">Usuários</span></a>
+<a href="eap.html" data-pagina="eap" data-titulo="EAP"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> <span class="menu-texto">EAP</span></a>
+      </nav>
+
+      <div class="sidebar-rodape">
+        <a href="#" id="btn-sair" data-titulo="Sair"><svg class="menu-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> <span class="menu-texto">Sair</span></a>
+      </div>
+    </aside>
+
+    <!-- ===== Conteúdo da página ===== -->
+    <main class="conteudo planner-pagina">
+
+      <div class="pagina-titulo">
+        <div class="pagina-titulo-conteudo">
+          <span class="pagina-titulo-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></span>
+          <div>
+            <h1>Planner</h1>
+            <p class="pagina-subtitulo">Acompanhe as tarefas das obras em andamento</p>
+            <p id="planner-carga-status" class="pagina-subtitulo" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+        <button class="btn" id="btn-nova-tarefa" disabled>+ Nova Tarefa</button>
+      </div>
+
+      <div id="planner-carregando" class="estado-carregamento" role="status" aria-live="polite" aria-label="Carregando Planner">
+        <div class="estado-carregamento-cabecalho">
+          <span class="estado-carregamento-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+              <path d="M16 3v4M8 3v4M3 10h18"></path>
+              <path d="M7 14h3M14 14h3M7 18h3M14 18h3"></path>
+            </svg>
+            <span class="estado-carregamento-orbita"></span>
+          </span>
+          <span class="estado-carregamento-texto">
+            <span class="estado-carregamento-etiqueta">GESTÃO DE TAREFAS</span>
+            <span class="estado-carregamento-titulo">Carregando Planner<span class="estado-carregamento-pontos" aria-hidden="true">…</span></span>
+            <span class="estado-carregamento-descricao">Organizando obras, responsáveis e tarefas.</span>
+          </span>
+        </div>
+        <div class="estado-carregamento-esqueleto" aria-hidden="true">
+          <div class="estado-esqueleto-linha">
+            <span class="estado-esqueleto-ponto"></span>
+            <span class="estado-esqueleto-nome"></span>
+            <span class="estado-esqueleto-barra"></span>
+          </div>
+          <div class="estado-esqueleto-linha">
+            <span class="estado-esqueleto-ponto"></span>
+            <span class="estado-esqueleto-nome"></span>
+            <span class="estado-esqueleto-barra"></span>
+          </div>
+          <div class="estado-esqueleto-linha">
+            <span class="estado-esqueleto-ponto"></span>
+            <span class="estado-esqueleto-nome"></span>
+            <span class="estado-esqueleto-barra"></span>
+          </div>
+        </div>
+        <div class="estado-carregamento-trilho" aria-hidden="true"><span></span></div>
+      </div>
+
+      <!-- Lista de obras em andamento + Kanban por status -->
+      <div id="planner-layout" class="planner-layout" aria-busy="true" hidden>
+
+        <!-- Coluna de obras: clique no nome abre as tarefas vinculadas -->
+        <aside class="card lista-obras">
+          <h2 class="lista-obras-titulo">Obras em Andamento</h2>
+          <div id="lista-obras"></div>
+        </aside>
+
+        <!-- Quadro Kanban (colunas = status da tarefa) -->
+        <section class="kanban-area">
+          <div class="kanban-titulo">
+            <span id="kanban-obra-nome">Todas as obras</span>
+            <span class="kanban-dica"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> Arraste os cartões entre os status</span>
+            <div class="planner-visao-alternar" role="group" aria-label="Modo de visualização">
+              <button type="button" class="planner-visao-btn ativo" id="visao-kanban" title="Ver como cartões (Kanban)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5" height="18" rx="1"></rect><rect x="10" y="3" width="5" height="12" rx="1"></rect><rect x="17" y="3" width="5" height="8" rx="1"></rect></svg>
+                Cartões
+              </button>
+              <button type="button" class="planner-visao-btn" id="visao-tabela" title="Ver como tabela">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                Tabela
+              </button>
+            </div>
+          </div>
+          <div class="planner-filtros" aria-label="Filtros de atividades">
+            <label for="planner-filtro-responsavel">Responsável</label>
+            <select id="planner-filtro-responsavel">
+              <option value="">Todos os responsáveis</option>
+              <option value="__MINHAS_TAREFAS__">Minhas tarefas</option>
+            </select>
+            <label for="planner-filtro-prioridade">Prioridade</label>
+            <select id="planner-filtro-prioridade">
+              <option value="">Todas as prioridades</option>
+              <option value="Alta">Alta</option>
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+            <label for="planner-filtro-status">Status</label>
+            <select id="planner-filtro-status">
+              <option value="">Todos os status</option>
+              <option value="À Iniciar">À Iniciar</option>
+              <option value="Em Andamento">Em Andamento</option>
+              <option value="Concluído">Concluído</option>
+            </select>
+          </div>
+          <div class="kanban" id="kanban"></div>
+          <div class="planner-tabela-wrap" id="planner-tabela" hidden></div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== Modal: Criar / Editar tarefa ===== -->
+  <div class="modal-fundo" id="modal-tarefa">
+    <div class="modal planner-modal">
+      <div class="modal-cabecalho">
+        <h2 id="modal-titulo">Nova Tarefa</h2>
+        <button class="modal-fechar" id="btn-fechar-modal" title="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+
+      <form id="form-tarefa" novalidate>
+        <input type="hidden" id="tarefa-id">
+
+        <div class="planner-abas" role="tablist" aria-label="Informações da tarefa">
+          <button type="button" class="planner-aba ativa" id="aba-tarefa-home" role="tab" aria-selected="true" aria-controls="painel-tarefa-home" data-aba="home"><svg class="icone-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> Home</button>
+          <button type="button" class="planner-aba" id="aba-tarefa-prevista" role="tab" aria-selected="false" aria-controls="painel-tarefa-prevista" data-aba="prevista" tabindex="-1"><svg class="icone-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> Prevista</button>
+          <button type="button" class="planner-aba" id="aba-tarefa-execucao" role="tab" aria-selected="false" aria-controls="painel-tarefa-execucao" data-aba="execucao" tabindex="-1"><svg class="icone-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 2 17 12 22"></polygon><line x1="12" y1="12" x2="22" y2="12"></line></svg> Execução</button>
+        </div>
+
+        <section class="planner-painel-aba" id="painel-tarefa-home" role="tabpanel" aria-labelledby="aba-tarefa-home" data-painel="home">
+          <div class="campo">
+            <label for="tarefa-nome">Nome da tarefa</label>
+            <input type="text" id="tarefa-nome" required>
+          </div>
+
+          <div class="campo">
+            <label for="tarefa-obra">Obra (projeto)</label>
+            <select id="tarefa-obra" required></select>
+          </div>
+
+          <div class="campo-linha">
+            <div class="campo">
+              <label for="tarefa-tipo">Tipo</label>
+              <select id="tarefa-tipo" required></select>
+            </div>
+
+            <div class="campo">
+              <label for="tarefa-status">Status</label>
+              <select id="tarefa-status" required>
+                <option>À Iniciar</option>
+                <option>Em Andamento</option>
+                <option>Concluído</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <div class="campo-label-linha">
+              <label for="tarefa-prioridade">Prioridade</label>
+              <span id="tarefa-prioridade-indicador" class="prioridade-indicador prio-media">Média</span>
+            </div>
+            <select id="tarefa-prioridade" class="prioridade-select prio-media" required>
+              <option value="Alta">Alta</option>
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="tarefa-responsavel">ID do responsável</label>
+            <input type="text" id="tarefa-responsavel" placeholder="Ex: 1, 2, 1000...">
+          </div>
+
+          <div class="campo">
+            <label for="tarefa-observacao">Observação</label>
+            <textarea id="tarefa-observacao" rows="2"></textarea>
+          </div>
+
+          <p id="planner-cronograma-aviso" class="planner-cronograma-aviso" hidden></p>
+        </section>
+
+        <section class="planner-painel-aba" id="painel-tarefa-prevista" role="tabpanel" aria-labelledby="aba-tarefa-prevista" data-painel="prevista" hidden>
+          <div class="campo-linha">
+            <div class="campo">
+              <label for="tarefa-vencimento">Data de vencimento</label>
+              <input type="date" id="tarefa-vencimento">
+            </div>
+            <div class="campo">
+              <label for="tarefa-esforco">Esforço estimado (dias)</label>
+              <input type="number" id="tarefa-esforco" min="0" step="1">
+            </div>
+          </div>
+
+          <div class="campo-linha planner-datas-resumo">
+            <div class="campo">
+              <label for="tarefa-inicio">Previsão de início</label>
+              <input type="date" id="tarefa-inicio">
+            </div>
+            <div class="campo">
+              <label for="tarefa-previsao-termino">Previsão de término</label>
+              <input type="date" id="tarefa-previsao-termino">
+            </div>
+          </div>
+
+          <div class="campo planner-previsao-automatica">
+            <label>
+              <input type="checkbox" id="tarefa-previsao-automatica">
+              Calcular datas automaticamente pelas predecessoras
+            </label>
+            <small class="planner-predecessora-ajuda">Usa dias corridos e a maior data resultante entre os vínculos. Latência positiva posterga; negativa antecipa.</small>
+            <small id="planner-previsao-aviso" class="planner-predecessora-ajuda" role="status"></small>
+          </div>
+
+          <div class="campo">
+            <div class="campo-label-linha planner-predecessoras-cabecalho">
+              <label>Predecessoras</label>
+              <button type="button" class="planner-adicionar-predecessora" id="btn-adicionar-predecessora">+ Adicionar predecessora</button>
+            </div>
+            <div class="planner-tabela-predecessoras-wrap">
+              <table class="planner-tabela-predecessoras">
+                <thead>
+                  <tr><th>Tarefa predecessora</th><th>Tipo de vínculo</th><th>Latência (dias)</th><th></th></tr>
+                </thead>
+                <tbody id="tarefa-predecessoras"></tbody>
+              </table>
+            </div>
+            <small id="tarefa-predecessora-ajuda" class="planner-predecessora-ajuda">Selecione a predecessora pelo nome (ID), o tipo de vínculo e a latência em dias.</small>
+          </div>
+        </section>
+
+        <section class="planner-painel-aba" id="painel-tarefa-execucao" role="tabpanel" aria-labelledby="aba-tarefa-execucao" data-painel="execucao" hidden>
+          <p class="planner-execucao-ajuda">As datas reais são registradas automaticamente quando o status da tarefa muda.</p>
+          <div class="campo-linha planner-datas-resumo">
+            <div class="campo campo-data-resumo">
+              <label>Data de início real</label>
+              <output id="tarefa-data-inicio-real">Aguardando início</output>
+            </div>
+            <div class="campo campo-data-resumo">
+              <label>Data de conclusão</label>
+              <output id="tarefa-data-conclusao">Ainda não concluída</output>
+            </div>
+          </div>
+
+          <div class="campo campo-percentual-execucao">
+            <label for="tarefa-percentual">Percentual concluído</label>
+            <div class="percentual-campo">
+              <input type="number" id="tarefa-percentual" min="0" max="100" step="1" value="0">
+              <span>%</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-secundario" id="btn-cancelar">Cancelar</button>
+          <button type="submit" class="btn">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Modal: adicionar atividades de uma ou mais EAPs ===== -->
+  <div class="modal-fundo" id="modal-eap-atividades">
+    <div class="modal planner-modal-eap">
+      <div class="modal-cabecalho">
+        <h2>Adicionar atividades por EAP</h2>
+        <button type="button" class="modal-fechar" id="btn-fechar-modal-eap" title="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <form id="form-eap-atividades">
+        <div class="campo">
+          <label for="eap-atividades-data-inicio">Data de partida</label>
+          <input type="date" id="eap-atividades-data-inicio" required>
+        </div>
+        <fieldset class="campo planner-eap-lista-campo">
+          <legend>EAPs e atividades</legend>
+          <p id="eap-atividades-status" class="planner-eap-status">Carregando EAPs...</p>
+          <div id="eap-atividades-opcoes" class="planner-eap-opcoes"></div>
+        </fieldset>
+        <p id="eap-atividades-erro" class="erro-campo" role="status" aria-live="polite"></p>
+        <div class="modal-acoes">
+          <button type="button" class="btn-secundario" id="btn-cancelar-modal-eap">Cancelar</button>
+          <button type="submit" class="btn" id="btn-concluir-modal-eap">Concluir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Histórico de mudanças da tarefa ===== -->
+  <div class="modal-fundo" id="modal-historico">
+    <div class="modal modal-historico">
+      <div class="modal-cabecalho">
+        <h2>Histórico da Tarefa</h2>
+        <button class="modal-fechar" id="btn-fechar-modal-historico" title="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+
+      <div class="status-atual-bloco">
+        <span class="modal-status-obra" id="historico-tarefa-nome"></span>
+      </div>
+
+      <!-- Linha do tempo (gerada pelo planner.js) -->
+      <div class="historico-lista" id="historico-lista"></div>
+
+      <div class="modal-acoes">
+        <button type="button" class="btn-secundario" id="btn-cancelar-historico">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/icones.js"></script>
+  <script src="../js/planner-click.js"></script>
+  <script src="../js/planner-loader.js"></script>
+  <script src="../js/planner.js"></script>
+</body>
+</html>
